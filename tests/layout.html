@@ -53,6 +53,7 @@ function check(frame) {
   const errors = new Set();
   const expected = frame.getAttribute('src').split('#')[1] || 'home';
   if (doc.body.dataset.game !== expected || !doc.querySelector('main:not([hidden])')) errors.add('wrong game');
+  if (expected === 'colours' && (doc.querySelectorAll('.paint').length !== 4 || doc.querySelectorAll('.plot').length !== 6)) errors.add('incomplete garden');
   if (expected === 'memory' && doc.querySelectorAll('.card').length !== 6) errors.add('missing cards');
   if (expected === 'home' && doc.querySelectorAll('[data-play]').length !== view.options.length - 1) errors.add('missing game');
   const handheld = ['drive','catch','hop','stars'].includes(expected);
@@ -82,7 +83,7 @@ async function render() {
     frame.width = width;
     frame.height = height;
     frame.title = width + ' × ' + height;
-    frame.src = '../index.html?v=6#' + view.value;
+    frame.src = '../index.html?v=8#' + view.value;
     frame.onload = async () => {
       await frame.contentDocument.fonts.ready;
       const errors = check(frame);
@@ -103,7 +104,7 @@ document.querySelector('button').onclick = async function () {
       const frame = document.createElement('iframe');
       frame.width = width;
       frame.height = height;
-      frame.src = '../index.html?v=6#' + option.value;
+      frame.src = '../index.html?v=8#' + option.value;
       frame.style.position = 'absolute';
       frame.style.opacity = 0;
       frame.style.pointerEvents = 'none';

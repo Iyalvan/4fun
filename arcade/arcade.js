@@ -9,13 +9,13 @@ const arcade = (() => {
     stars: ['Tap the gold star!', 'Find and tap each gold star!', 9, 'Nine stars! You lit up the sky!']
   };
   const area = $('screen');
-  const player = $('hero');
-  const obstacle = $('incoming');
   const toggle = $('run');
   const star = $('goldStar');
-  const lanes = [25,50,75];
+  const spacing = () => game === 'catch' ? .313 : .245;
+  const center = i => .5 + (i-1)*spacing();
   let game, frame, last, state, score, lane, target, time, distance, jumping, freeze, streak, stumble;
-  let startX, lastStar, helpJump;
+  let drag, held, lastStar, helpJump, object;
+  let heroX, turnStart, turnProgress, turnLength, lean;
 
   function text(line) {
     $('arcadeTip').textContent = line;
@@ -33,36 +33,55 @@ const arcade = (() => {
     toggle.innerHTML = moving ? '<span class="pauseIcon"></span>' : '<span class="playIcon"></span>';
     $('arcadePad').dataset.running = moving;
     toggle.disabled = next === 'finished';
+    if (!moving) release();
   }
 
   function setLane(value) {
-    lane = Math.max(0,Math.min(2,value));
-    player.style.left = lanes[lane] + '%';
+    const next = Math.max(0,Math.min(2,value));
+    if (next === lane) return;
+    lane = next;
+    turnStart = heroX;
+    turnLength = .16 + .10 * Math.abs(center(lane)-turnStart) / spacing();
+    turnProgress = 0;
+    steerFrame(.018);
+    render();
+    tone(480,.07);
+  }
+
+  function steerFrame(dt) {
+    if (turnProgress >= 1) return;
+    turnProgress = Math.min(1,turnProgress + dt/turnLength);
+    const dx = center(lane)-turnStart;
+    heroX = turnStart + dx * (1 - (1-turnProgress)**2);
+    lean = Math.sign(dx) * Math.sin(turnProgress*Math.PI);
+  }
+
+  function render() {
+    if (!game || game === 'stars') return;
+    const hop = game === 'hop';
+    paintArcade.draw({
+      game, heroX, lean, object, phase:jumping,
+      lift:jumping < 0 ? 0 : 4*jumping*(1-jumping),
+      x:hop ? 1.08-1.2*time : center(target),
+      y:hop ? .78 : 1.2*time-.10,
+      dim:area.dataset.feedback === 'again'
+    });
   }
 
   function spawn(first = false) {
-    time = first ? .19 : 0;
-    obstacle.hidden = false;
+    // The first Jump press should clear the first log, even without Start.
+    time = first ? (game === 'hop' ? .33 : .19) : 0;
     if (game === 'drive') {
       // Give the child at least one open neighbouring lane on every pass.
       target = first || streak >= 1 || Math.random() < .65 ? lane : (lane + 1 + Math.floor(Math.random()*2)) % 3;
       streak = target !== lane ? 1 : 0;
-      obstacle.innerHTML = '<img src="arcade/' + (Math.random() > .5 ? 'red' : 'yellow') + '.svg" alt="">';
+      object = Math.random() > .5 ? 'red' : 'yellow';
     } else if (game === 'catch') {
       target = first ? 1 : (target + 1 + Math.floor(Math.random()*2)) % 3;
-      obstacle.textContent = ['🍎','🍓','🍊','🍐','🍌','🍇'][score];
-    }
-    if (game !== 'hop') obstacle.style.left = lanes[target] + '%';
-    position();
-  }
-
-  function position() {
-    if (game === 'hop') {
-      obstacle.style.left = 108 - 120*time + '%';
-      const altitude = jumping < 0 ? 0 : 4 * jumping * (1 - jumping);
-      player.style.top = 72 - 47*altitude + '%';
+      object = ['🍎','🍓','🍊','🍐','🍌','🍇'][score];
     } else {
-      obstacle.style.top = 120*time - 10 + '%';
+      object = 'log';
+      cue(first);
     }
   }
 
@@ -82,7 +101,7 @@ const arcade = (() => {
       $('bonus').textContent = '★';
       if (score === modes[game][2]) {
         showState('finished');
-        obstacle.hidden = true;
+        object = null;
         text('Great job!');
         celebrate(modes[game][3]);
         return;
@@ -96,7 +115,7 @@ const arcade = (() => {
     }
     freeze = success ? .38 : .9;
     area.dataset.feedback = success ? 'yes' : 'again';
-    if (success || game === 'drive') obstacle.hidden = true;
+    if (success || game === 'drive') object = null;
   }
 
   function tick(now) {
@@ -107,6 +126,11 @@ const arcade = (() => {
     // sync with log speed so that a tap on the cue always clears the log.
     const duration = (game === 'hop' ? 2.9 : score === 0 ? 5 : 3.65)
       + stumble - Math.min(.65,score*.1);
+    if (held && held.offset && held.delay > 0) {
+      held.delay -= dt;
+      if (held.delay <= 0) setLane(lane + held.offset);
+    }
+    steerFrame(dt);
     if (jumping >= 0) {
       jumping += dt / (duration * .56);
       if (jumping > 1) jumping = -1;
@@ -117,7 +141,7 @@ const arcade = (() => {
         area.dataset.feedback = '';
         text(modes[game][0]);
         spawn();
-      } else if (game === 'hop') position();
+      }
     } else {
       // After a miss the next log waits until the child jumps on the cue.
       const waiting = game === 'hop' && helpJump && time >= .48;
@@ -126,19 +150,19 @@ const arcade = (() => {
         time += dt / duration;
       }
       area.style.setProperty('--scroll', distance + 'cqh');
-      position();
       if (game === 'drive') {
-        if (time >= .635 && time < .899 && lane === target) feedback(false);
+        if (time >= .635 && time < .899 && lane === target && Math.abs(heroX-center(target)) < .135) feedback(false);
         else if (time >= 1) feedback(true);
       } else if (game === 'catch') {
-        if (time >= .742 && time <= .862 && lane === target) feedback(true);
-        else if (time > .862) feedback(false);
+        if (time >= .742 && time <= .88 && Math.abs(heroX-center(target)) < .103) feedback(true);
+        else if (time > .88) feedback(false);
       } else {
         cue(jumping < 0 && time >= .33 && time <= .59);
         if (time > .64 && time < .795 && (jumping < .068 || jumping > .932)) feedback(false);
         else if (time >= .98) feedback(true);
       }
     }
+    render();
     if (state === 'playing') frame = requestAnimationFrame(tick);
   }
 
@@ -162,14 +186,20 @@ const arcade = (() => {
     if (!game || state === 'finished') return;
     play();
     if (game === 'hop') {
-      if (jumping >= 0 || freeze > 0) return;
+      if (jumping >= 0) return;
+      if (freeze > 0) {
+        freeze = 0;
+        area.dataset.feedback = '';
+        text(modes.hop[0]);
+        spawn(true);
+      }
       if (time >= .33) helpJump = false;
       cue(false);
-      jumping = 0;
+      jumping = .018;
+      render();
       tone(640,.12);
     } else if (game !== 'stars') {
       setLane(absolute ? offset : lane + offset);
-      tone(480, .07);
     }
   }
 
@@ -191,36 +221,105 @@ const arcade = (() => {
     } else placeStar();
   };
 
-  area.onpointerdown = e => {
-    if (game === 'stars' || !e.isPrimary) return;
-    startX = e.clientX;
-    if (game === 'hop') move(0);
-  };
-  area.onpointerup = e => {
-    if (!e.isPrimary || startX == null || !['drive','catch'].includes(game)) return;
-    const rect = area.getBoundingClientRect();
-    if (Math.abs(e.clientX - startX) > 24) move(Math.sign(e.clientX - startX));
-    else move(Math.round(((e.clientX - rect.left)/rect.width - .25)*4),true);
-    startX = null;
-  };
-  area.onpointercancel = () => { startX = null; };
-  $('left').onclick = () => move(-1);
-  $('right').onclick = () => move(1);
-  $('jump').onclick = () => move(0);
+// Pointer capture keeps a trackpad drag or finger swipe attached to the
+  // board even if the pointer leaves its edges partway through a gesture.
+  function capture(el, event) {
+    try { el.setPointerCapture(event.pointerId); } catch { /* Pointer was released. */ }
+  }
+
+  function release() {
+    if (held) held.button.dataset.pressed = 'false';
+    held = null;
+    drag = null;
+  }
+
+  function press(button, offset, source) {
+    release();
+    held = {button,offset,source,delay:.38};
+    button.dataset.pressed = 'true';
+    move(offset);
+  }
+
+  function bind(button,offset) {
+    button.onpointerdown = event => {
+      if (event.button !== 0 || !event.isPrimary || button.hidden) return;
+      capture(button,event);
+      press(button,offset,event.pointerId);
+    };
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = event => {
+      if (held?.source === event.pointerId) release();
+    };
+    // A mouse/touch click follows pointerdown and must not move twice.
+    // Keyboard, assistive technology and programmatic clicks still work.
+    button.onclick = event => {
+      if (!button.hidden && (!event?.detail || !window.PointerEvent)) move(offset);
+    };
+  }
+
+  bind($('left'),-1);
+  bind($('right'),1);
+  bind($('jump'),0);
   toggle.onclick = () => state === 'playing' ? pause() : play();
   $('arcadeReset').onclick = () => start(game);
 
+  function nearestLane(event) {
+    const rect = area.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    return Math.max(0,Math.min(2,Math.round((x-.5)/spacing()+1)));
+  }
+
+  area.onpointerdown = event => {
+    if (!game || game === 'stars' || !event.isPrimary || event.button !== 0) return;
+    release();
+    if (game === 'hop') return move(0);
+    capture(area,event);
+    drag = {id:event.pointerId, x:event.clientX, from:lane, changed:false};
+    // A mouse click chooses a lane immediately. A touchscreen tap chooses
+    // on release so a short swipe can start anywhere on the screen.
+    if (event.pointerType === 'mouse') move(nearestLane(event),true);
+    else play();
+  };
+  area.onpointermove = event => {
+    if (drag?.id !== event.pointerId || Math.abs(event.clientX-drag.x)<7) return;
+    const next = nearestLane(event);
+    drag.changed ||= next !== drag.from;
+    if (next !== lane) move(next,true);
+  };
+  area.onpointerup = event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const next = nearestLane(event);
+    if (!drag.changed && Math.abs(dx)>24 && event.pointerType !== 'mouse') {
+      const direction = Math.sign(dx);
+      const dest = Math.abs(next-drag.from)===2 && Math.sign(next-drag.from)===direction
+        ? next : drag.from + direction;
+      move(dest,true);
+    } else if (lane !== next) move(next,true);
+    drag = null;
+  };
+  area.onpointercancel = area.onlostpointercapture = () => { drag = null; };
+
+  // Use the keys regardless of which game control Safari focused on click.
   window.addEventListener('keydown', event => {
     if (!game || $('win').open || event.altKey || event.ctrlKey || event.metaKey) return;
-    const key = event.key;
-    if (key === 'ArrowLeft' || key === 'ArrowRight') move(key === 'ArrowLeft' ? -1 : 1);
-    else if (key === 'ArrowUp' && game === 'hop') move(0);
-    else if (key === ' ' && event.target.tagName !== 'BUTTON') {
-      if (game === 'hop') move(0);
-      else toggle.click();
-    } else if (key === 'Escape') pause();
+    const key = event.key.toLowerCase();
+    if (key === ' ' && event.target.tagName === 'BUTTON' && !$('arcadePad').contains(event.target)) return;
+    const steer = game === 'drive' || game === 'catch';
+    const left = key === 'arrowleft' || key === 'a';
+    const right = key === 'arrowright' || key === 'd';
+    const jump = key === 'arrowup' || key === 'w' || key === ' ';
+    if (steer && (left || right)) {
+      if (!event.repeat) press($(left ? 'left' : 'right'),left ? -1 : 1,key);
+    } else if (game === 'hop' && jump) {
+      if (!event.repeat) press($('jump'),0,key);
+    } else if (key === ' ' && event.target.tagName !== 'BUTTON') {
+      if (!event.repeat) toggle.click();
+    } else if (key === 'escape') pause();
     else return;
     event.preventDefault();
+  });
+  window.addEventListener('keyup', event => {
+    if (held?.source === event.key.toLowerCase()) release();
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
@@ -229,7 +328,8 @@ const arcade = (() => {
   function stop() {
     cancelAnimationFrame(frame);
     game = null;
-    startX = null;
+    release();
+    paintArcade.stop();
   }
 
   function start(which) {
@@ -250,18 +350,19 @@ const arcade = (() => {
     $('jump').hidden = game !== 'hop';
     $('arcadeReset').hidden = steer;
     star.hidden = game !== 'stars';
-    player.hidden = obstacle.hidden = game === 'stars';
+    $('keyHelp').textContent = steer ? '←  →  or  A  D   ·   Click or drag to move'
+      : game === 'hop' ? 'Space, ↑ or click to jump' : '';
     $('arcadeLogo').src = 'play/' + game + '.svg';
     $('arcadeLogo').alt = titles[game];
-    player.removeAttribute('style');
-    obstacle.removeAttribute('style');
     if (game === 'stars') placeStar();
     else {
-      const sprite = {drive:'blue',catch:'basket',hop:'bunny'}[game];
-      player.innerHTML = '<img src="arcade/' + sprite + '.svg" alt="">';
-      if (steer) setLane(1);
-      else obstacle.innerHTML = '<img src="arcade/log.svg" alt="">';
+      lane = 1;
+      heroX = turnStart = .5;
+      turnProgress = 1;
+      lean = 0;
+      paintArcade.start();
       spawn(true);
+      render();
     }
     text(modes[game][0]);
     speak(modes[game][1]);

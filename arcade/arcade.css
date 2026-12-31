@@ -31,9 +31,24 @@
   background:repeating-linear-gradient(#fff 0 8cqh,transparent 8cqh 15cqh) 0 var(--scroll)/5.5% 15cqh repeat-y,
              repeating-linear-gradient(#fff 0 8cqh,transparent 8cqh 15cqh) 100% var(--scroll)/5.5% 15cqh repeat-y;
 }
-#incoming,#hero { position:absolute; width:19%; height:21%; transform:translate(-50%,-50%); pointer-events:none; filter:drop-shadow(0 3px 0 #2a275b42) }
-#hero { top:82%; transition:left .1s ease-out }
-[data-game=drive] #incoming img { transform:rotate(180deg) }
+#actors {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#arcadePad :is(#left,#right,#jump) {
+  touch-action:none; -webkit-touch-callout:none;
+}
+#arcadePad :is(#left,#right,#jump)[data-pressed=true] {
+  background:#ffe46b; color:#453091; box-shadow:0 2px #f29426;
+  transform:translateY(3px);
+}
+#keyHelp { display:none }
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:680px) {
+  #keyHelp:not(:empty) {
+    display:block; font-size:clamp(15px,1.95svh,21px); margin-top:5px;
+    font-weight:500; color:#38468c;
+  }
+  #arcadeView #machine { margin-top:1.7svh }
+}
 #bonus {
   position:absolute; left:50%; top:38%; transform:translate(-50%,-50%);
   pointer-events:none; font-size:18cqmin; color:#ffdb30; text-shadow:0 4px #f79220;
@@ -41,7 +56,6 @@
 }
 #screen[data-feedback=yes] #bonus { opacity:1; animation:pop .35s ease-out }
 #screen[data-feedback=again] #bonus { opacity:1; color:white; text-shadow:0 4px #493859; font-weight:700 }
-#screen[data-feedback=again] #hero { opacity:.7 }
 #screen[data-state=paused]::after {
   content:'Ⅱ'; color:white; font:700 18cqmin/1 Fredoka,sans-serif;
   position:absolute; display:grid; place-items:center; inset:0; background:#37266393;
@@ -74,11 +88,7 @@
   background:radial-gradient(ellipse 7% 11% at 15% 40%,#baf575 95%,transparent 100%),#49ba6d;
   background-size:18cqw 10cqh; background-position:calc(-1 * var(--scroll)) 0;
 }
-[data-game=hop] #hero { left:22%; height:24%; width:22% }
-[data-game=hop] #incoming { top:78%; width:14%; height:14% }
-[data-game=catch] #hero { width:25%; height:20%; top:84% }
-[data-game=catch] #incoming { font:normal 14cqmin/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; display:grid; place-items:center }
-[data-game=catch] .divider { position:absolute; inset:0 37%; border-inline:3px dashed #ffffff85 }
+[data-game=catch] .divider { position:absolute; inset:0 34%; border-inline:3px dashed #ffffff85 }
 [data-game=stars] #screen { background:radial-gradient(ellipse at 10% 25%,#7447be,transparent 58%),linear-gradient(#222667,#3252ad); cursor:default }
 [data-game=stars] .scenery { background:url(../memory/pattern.svg) center/46% auto }
 [data-game=stars] .scenery i { position:absolute; width:19%; aspect-ratio:1; top:7%; left:8%; border-radius:50%; background:linear-gradient(#ffad84,#de549d); transform:rotate(-29deg); opacity:.65 }
@@ -115,7 +125,7 @@
 }
 
 #screen[data-state=playing][data-cue=jump]::after {
-  content:""; position:absolute; left:22%; top:40%; transform:translate(-50%,-50%);
+  content:""; position:absolute; left:22%; top:36%; transform:translate(-50%,-50%);
   width:18cqmin; height:20cqmin; pointer-events:none;
   background:#6538ce; clip-path:polygon(50% 0,100% 50%,67% 50%,67% 100%,33% 100%,33% 50%,0 50%);
 }

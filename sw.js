@@ -1,5 +1,5 @@
 // Generated list. Run node tools/release.mjs after editing.
-const BUILD = 'acdf712e2e8bc538';
+const BUILD = '4c833d596cb7492a';
 const FILES = [
   "arcade/arcade.css",
   "arcade/arcade.js",
@@ -8,6 +8,7 @@ const FILES = [
   "arcade/bunny.svg",
   "arcade/grass.svg",
   "arcade/log.svg",
+  "arcade/paint.js",
   "arcade/red.svg",
   "arcade/yellow.svg",
   "assets/Fredoka.ttf",

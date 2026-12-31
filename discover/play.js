@@ -2,20 +2,74 @@
 
 const discover = (() => {
   const field = $('field');
-  const rounds = { patterns:5, shapes:4, puzzle:3, colours:3 };
+  const rounds = { patterns:5, shapes:4, puzzle:3, colours:6 };
   const art = ['tiger','whale','car','penguin'];
   const patterns = ['01010','10101','010101','001001','012012'];
   const cargo = [
     ['🍎','apple'],['🍌','banana'],['🌻','flower'],['⚽','ball'],['🚗','car'],['⭐','star'],
     ['🦋','butterfly'],['🍓','strawberry'],['🥕','carrot'],['🐸','frog'],['🐱','cat'],['🐶','dog']
   ];
+  // Each set has six possible pairs. Use familiar paint names and curated
+  // swatches rather than averaging light on a screen (blue + yellow = green).
   const colours = {
-    red:'#f44754', blue:'#2580e8', yellow:'#ffdc24',
-    purple:'#9650da', orange:'#ff8a1d', green:'#42c56e'
+    red:'#f44754', blue:'#2580e8', yellow:'#ffdc24', white:'#ffffff',
+    purple:'#9650da', orange:'#ff8a1d', green:'#32bb60', black:'#272334',
+    brown:'#9a5536', pink:'#ff91bb'
   };
-  const recipes = [
-    ['red','yellow','orange'], ['blue','yellow','green'], ['red','blue','purple']
+  const mixes = {
+    'black blue':['navy','#1a3874'],
+    'black brown':['chocolate','#562f20'],
+    'black green':['forest green','#126044'],
+    'black purple':['plum','#612957'],
+    'black red':['maroon','#931e3d'],
+    'black white':['grey','#8894a2'],
+    'black yellow':['olive','#919125'],
+    'blue green':['teal','#00aaaa'],
+    'blue pink':['lilac','#ad8cec'],
+    'blue purple':['indigo','#5438cd'],
+    'blue red':['purple',colours.purple],
+    'blue white':['sky blue','#6ed6ff'],
+    'blue yellow':['green',colours.green],
+    'brown green':['moss green','#748735'],
+    'brown orange':['caramel','#cc6a24'],
+    'brown pink':['dusty rose','#be7886'],
+    'brown red':['brick red','#b73f30'],
+    'brown white':['sand','#e7c599'],
+    'brown yellow':['gold','#dda416'],
+    'green red':['brown',colours.brown],
+    'green white':['mint','#83ebbc'],
+    'green yellow':['lime','#b3df2e'],
+    'orange pink':['coral','#ff766b'],
+    'orange red':['red-orange','#fc5422'],
+    'orange white':['peach','#ffbb8b'],
+    'orange yellow':['amber','#ffb700'],
+    'pink purple':['orchid','#d966d4'],
+    'pink white':['light pink','#ffcee2'],
+    'pink yellow':['apricot','#ffaf6a'],
+    'purple red':['magenta','#d3368b'],
+    'purple white':['lavender','#d1abfa'],
+    'purple yellow':['tan','#b28a55'],
+    'red white':['pink',colours.pink],
+    'red yellow':['orange',colours.orange],
+    'white yellow':['light yellow','#fff297']
+  };
+  const palettes = [
+    'red yellow blue white', 'pink yellow blue purple', 'red blue purple black',
+    'blue yellow green black', 'yellow green blue white', 'red orange yellow white',
+    'red green blue white', 'white orange pink brown', 'purple pink blue white',
+    'white brown black yellow', 'red yellow black blue', 'red yellow brown green'
   ];
+  let deck = [], lastPaints = [];
+  function nextPaints() {
+    if (!deck.length) deck = shuffle(palettes);
+    // Prefer a change of at least two pots, even across a reshuffle.
+    const overlap = entry => entry.split(' ').filter(name => lastPaints.includes(name)).length;
+    const pick = deck.findIndex(entry => overlap(entry) <= 2);
+    const index = pick >= 0 ? pick : deck.findIndex(entry => overlap(entry) < 4);
+    const [entry] = deck.splice(index,1);
+    lastPaints = entry.split(' ');
+    return shuffle(lastPaints);
+  }
   let game, level, timer, busy, items, instruction;
 
   function make(tag, style, parent, html = '') {
@@ -196,63 +250,86 @@ const discover = (() => {
   }
 
   function garden() {
+    const paints = nextPaints();
+    const pairs = paints.flatMap((a,i) => paints.slice(i+1).map(b => [a,b]));
     let first = null;
-    const found = new Map();
-    const meadow = make('div', 'garden', field);
-    const plots = recipes.map(() => make('div', 'plot', meadow, flower('#fffc')));
-    const pots = make('div', 'tray paints', field);
+    const meadow = make('div','garden',field);
+    const pots = make('div','tray paints',field);
     const pot = {};
     const dot = name => `<i style="background:${colours[name]}"></i>`;
+    const plots = shuffle(pairs).map(([a,b]) => {
+      const [name,swatch] = mixes[[a,b].sort().join(' ')];
+      const dots = '<span>' + dot(a) + '+' + dot(b) + '</span>';
+      const el = make('div','plot',meadow,flower('#ffffffa8') + dots);
+      el.setAttribute('role','img');
+      el.setAttribute('aria-label','Mix ' + a + ' and ' + b);
+      return {el,a,b,dots,name,swatch,done:false};
+    });
     function suggest() {
-      const [left,right] = recipes.find(recipe => !found.has(recipe[2]));
-      pot[left].classList.add('hint');
-      pot[right].classList.add('hint');
-      ask('Try a new mix!', 'Try ' + left + ' and ' + right + '.');
+      const {a,b} = plots.find(plot => !plot.done);
+      pot[a].classList.add('hint');
+      pot[b].classList.add('hint');
+      ask('Try these two!', 'Try ' + a + ' and ' + b + '.');
     }
     function pick(name) {
-      for (const item of Object.values(pot)) item.classList.remove('hint','selected');
-      tone(660, .12);
+      for (const item of Object.values(pot)) {
+        item.classList.remove('hint','selected');
+        item.setAttribute('aria-pressed','false');
+      }
+      tone(660,.12);
       if (!first || first === name) {
         first = name;
         pot[name].classList.add('selected');
-        ask('Pick another colour!', name + '. Now choose a different colour.');
+        pot[name].setAttribute('aria-pressed','true');
+        const options = plots.filter(p => !p.done && (p.a === name || p.b === name));
+        for (const p of plots) p.el.classList.toggle('candidate', options.includes(p));
+        if (!options.length) {
+          first = null;
+          pot[name].classList.remove('selected');
+          pot[name].setAttribute('aria-pressed','false');
+          suggest();
+          return;
+        }
+        if (options.length === 1) {
+          const {a,b} = options[0];
+          pot[a === name ? b : a].classList.add('hint');
+        }
+        ask(name[0].toUpperCase()+name.slice(1)+' + ?', name + '. Now choose another colour.');
         return;
       }
-      const [, , mix] = recipes.find(pair => pair.includes(first) && pair.includes(name));
-      const recipe = first + ' and ' + name + ' make ' + mix + '!';
-      const label = mix[0].toUpperCase() + mix.slice(1) + '!';
-      const previous = first;
+      for (const p of plots) p.el.classList.remove('candidate');
+      const p = plots.find(({a,b}) => (a === name && b === first) || (b === name && a === first));
+      const recipe = first + ' and ' + name + ' make ' + p.name + '!';
+      const label = p.name[0].toUpperCase() + p.name.slice(1) + '!';
       first = null;
-      if (found.has(mix)) {
-        const existing = found.get(mix);
-        existing.classList.add('wave');
-        ask(label, recipe);
-        pause(2050, () => { existing.classList.remove('wave'); suggest(); });
+      ask(label,recipe);
+      if (p.done) {
+        p.el.classList.add('wave');
+        pause(1600, () => { p.el.classList.remove('wave'); suggest(); });
         return;
       }
-      const plot = plots[level];
-      plot.innerHTML = flower(colours[mix]) + '<span>' + dot(previous) + '+' + dot(name) + '</span>';
-      plot.setAttribute('aria-label', recipe);
-      plot.setAttribute('role', 'img');
-      plot.classList.add('bloom');
-      found.set(mix, plot);
+      p.el.innerHTML = flower(p.swatch) + p.dots;
+      p.el.setAttribute('aria-label',recipe);
+      p.el.classList.add('bloom');
+      p.done = true;
       level++;
       score();
-      ask(label, recipe);
-      tone(784, .25);
-      pause(2350, () => {
-        if (level === recipes.length) {
+      tone(784,.25);
+      pause(2050, () => {
+        if (level === plots.length) {
           busy = true;
-          celebrate('You grew all three colours!');
-        } else if (level === 2) suggest();
+          celebrate('Six flowers! Play again for new paints.');
+        } else if (level >= 4) suggest();
         else ask('Mix two more!');
       });
     }
-    for (const name of ['red', 'yellow', 'blue']) {
-      pot[name] = action(pots, 'paint', name + ' paint', '<span></span>', () => pick(name));
-      pot[name].style.setProperty('--paint', colours[name]);
+    for (const name of paints) {
+      const item = action(pots,'paint',name + ' paint','<span></span>',() => pick(name));
+      item.style.setProperty('--paint',colours[name]);
+      item.setAttribute('aria-pressed','false');
+      pot[name] = item;
     }
-    ask('Mix two colours!', 'Tap two different paint pots to grow a flower!');
+    ask('Mix two colours!', 'Match two paint pots to the dots under a flower.');
   }
 
   function render() {

@@ -17,9 +17,9 @@ The speaker controls spoken prompts and effects. Speech needs an English voice i
 
 | Category | Game | How to play |
 | --- | --- | --- |
-| Arcade | [Little Driver](https://iyalvan.github.io/4fun/#drive) | Steer the blue car past eight cars. Tap a lane, swipe, or use the arrow buttons. A bump slows down the traffic and keeps your stars. |
-| Arcade | [Fruit Catch](https://iyalvan.github.io/4fun/#catch) | Move the basket under six falling fruits. |
-| Arcade | [Bunny Hop](https://iyalvan.github.io/4fun/#hop) | Tap when the arrow appears to hop over five logs. After a miss, the next log waits for you. |
+| Arcade | [Little Driver](https://iyalvan.github.io/4fun/#drive) | Steer the blue car past eight cars. Tap a lane, swipe, drag, or use the arrows or A and D keys. A bump slows down the traffic and keeps your stars. |
+| Arcade | [Fruit Catch](https://iyalvan.github.io/4fun/#catch) | Catch six fruits. Steer with a tap, swipe, drag, arrows or A and D. |
+| Arcade | [Bunny Hop](https://iyalvan.github.io/4fun/#hop) | Tap, click or press Space or ↑ when the arrow appears to hop over five logs. After a miss, the next log waits for you. |
 | Arcade | [Star Tap](https://iyalvan.github.io/4fun/#stars) | Find nine stars at your own pace. |
 | Puzzles | [Memory Fun](https://iyalvan.github.io/4fun/#memory) | Tap two cards to find a pair. Choose animals, numbers, letters or a mix. Peek briefly reveals the hidden cards. The gear offers 2, 3 or 6 pairs. |
 | Puzzles | [Odd One Out](https://iyalvan.github.io/4fun/#odd) | Spot the animal that looks different. After two misses the game highlights it. |
@@ -28,7 +28,7 @@ The speaker controls spoken prompts and effects. Speech needs an English voice i
 | Learn | [Letter Hunt](https://iyalvan.github.io/4fun/#letters) | Pick the first letter of the picture word. Look for the red letter if you need a clue. |
 | Learn | [Count Along](https://iyalvan.github.io/4fun/#count) | Tap the objects to count them, then choose a number. Each round covers 1 to 5. |
 | Learn | [Shape Builder](https://iyalvan.github.io/4fun/#shapes) | Fill in the outlines to build a house, rocket, boat and robot. |
-| Learn | [Colour Garden](https://iyalvan.github.io/4fun/#colours) | Mix two paint pots to grow a flower. Discover all three mixtures. |
+| Learn | [Colour Garden](https://iyalvan.github.io/4fun/#colours) | Match the dots under a flower by tapping two paints. Try six mixes from four pots each game. There are 35 paint pairs across 12 sets, with new colours on replay. The shades illustrate pretend paint mixing. |
 | Play | [Honey Trail](https://iyalvan.github.io/4fun/#maze) | Move the bee to a flower in three little mazes. Tap the next square or an arrow. |
 | Play | [Doodle Pad](https://iyalvan.github.io/4fun/#draw) | Draw with six colours and undo a stroke. New game or leaving the pad clears it. |
 | Play | [Funny Faces](https://iyalvan.github.io/4fun/#faces) | Mix hats, eyes, mouths and colours, or try the dice. |
@@ -47,6 +47,6 @@ Run `python3 -m http.server 8000` and open <http://localhost:8000/>. GitHub Page
 
 Run `node tools/release.mjs` with Node 22 or later after editing the site. Commit the generated `sw.js` with the changes. The script includes all game files in a versioned cache. Extend its file list for new folders or file types. A failed install leaves the previous version available.
 
-Use [layout checks](tests/layout.html) to test for overflow, covered controls and tap targets under 44 CSS pixels. After the game menu shows **Ready offline**, open [offline checks](tests/offline.html) to check the launch URLs and every game file with network fallback disabled. For a full device check, relaunch from the Home Screen with Wi-Fi and mobile data off and play a game you have never opened.
+Use [layout checks](tests/layout.html) to test for overflow, covered controls and tap targets under 44 CSS pixels. Use [motion checks](tests/motion.html) to test controls and see samples of the actual pixels drawn during a lane change and a jump. After the game menu shows **Ready offline**, open [offline checks](tests/offline.html) to check the launch URLs and every game file with network fallback disabled. For a full device check, relaunch from the Home Screen with Wi-Fi and mobile data off and play a game you have never opened.
 
 The bundled [Fredoka font](https://github.com/google/fonts/tree/main/ofl/fredoka) is distributed under the [SIL Open Font License](assets/OFL.txt).

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4fun arcade motion check</title>
+<style>
+  body { font:16px/1.5 system-ui; color:#272056; background:#f1f6fc; margin:1rem auto; padding:0 1rem; max-width:1080px }
+  button,a { font:inherit; display:inline-block; padding:.65rem .9rem; margin:.25em }
+  button { color:white; background:#5136b1; border:0; border-radius:14px; cursor:pointer }
+  button:disabled { opacity:.65 }
+  output { display:block; font-weight:bold; margin:.8rem 0 }
+  iframe { display:block; border:0; border-radius:16px; width:100%; height:clamp(520px,75vh,740px) }
+  section { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px }
+  figure { flex:1; min-width:220px; padding:10px; margin:0; border-radius:16px; background:white }
+  canvas { width:32%; height:auto; margin-right:1%; background:#b8dfff; border-radius:7px }
+  figcaption { margin-bottom:8px }
+</style>
+<h1>Arcade motion check</h1>
+<p>Keep this tab visible while it plays. The pictures below show the moving objects taken directly from each game.</p>
+<button>Run motion check</button><a href="../">Back to games</a>
+<output role="status">Ready</output>
+<section></section>
+<iframe title="Game under test"></iframe>
+<script>
+const run = document.querySelector('button');
+const statusLine = document.querySelector('output');
+const results = document.querySelector('section');
+const frame = document.querySelector('iframe');
+const nextFrame = () => new Promise(resolve=> requestAnimationFrame(resolve));
+
+// Sample rendered colours in a small copy of the sprite layer. A score or
+// a change of coordinates alone does not prove the player was painted.
+const sample = document.createElement('canvas');
+sample.width = sample.height = 144;
+const ctx = sample.getContext('2d',{willReadFrequently:true});
+function position(game,canvas) {
+  const size = sample.width;
+  ctx.clearRect(0,0,size,size);
+  ctx.drawImage(canvas,0,0,size,size);
+  const pixels = ctx.getImageData(0,0,size,size).data;
+  let sum = 0, count = 0;
+  for (let i=0; i<pixels.length; i+=4) {
+    const x = i/4 % size, y = Math.floor(i/4/size);
+    const r=pixels[i], g=pixels[i+1], b=pixels[i+2];
+    if (pixels[i+3]<180) continue;
+    const match = game==='hop' ? x<size*.45 && r>240 && g>230 && b>230
+      : game==='drive' ? y>size*.68 && b>180 && r<55 && g>75
+      : y>size*.72 && r>220 && g>115 && b<140;
+    if (match) {
+      sum += game==='hop' ? y : x;
+      count++;
+    }
+  }
+  return count>20 ? sum/count/size : null;
+}
+
+async function test(game,title) {
+  statusLine.textContent = 'Checking ' + title + '…';
+  const loaded = new Promise(resolve=>frame.onload=resolve);
+  frame.src = '../index.html?motion=' + game + '#' + game;
+  await loaded;
+  const view = frame.contentWindow;
+  const doc = frame.contentDocument;
+  const el = id => doc.getElementById(id);
+  const stage = el('actors');
+  if (!stage) throw Error('Older version loaded. Reopen the game online, then rerun.');
+  if (el('sound').getAttribute('aria-pressed')==='true') el('sound').click();
+  const group = document.createElement('figure');
+  results.append(group);
+  const label = document.createElement('figcaption');
+  label.textContent = title;
+  group.append(label);
+  const measures = [];
+  async function snap(when) {
+    const deadline = performance.now()+4800;
+    do {
+      await nextFrame();
+      const value = position(game,stage);
+      if (value != null && when(value)) {
+        measures.push(Math.round(value*100)+'%');
+        const image = document.createElement('canvas');
+        image.width = 200;
+        image.height = Math.round(200*stage.height/stage.width);
+        image.getContext('2d').drawImage(stage,0,0,image.width,image.height);
+        group.append(image);
+        return;
+      }
+    } while (performance.now() < deadline);
+    throw Error(title+' did not reach the expected position after '+measures.length+' frames captured.');
+  }
+  function key(k) {
+    for (const type of ['keydown','keyup']) {
+      doc.body.dispatchEvent(new view.KeyboardEvent(type,{bubbles:true,cancelable:true,key:k}));
+    }
+  }
+  function press(target, type, x, device='mouse') {
+    const r = target.getBoundingClientRect();
+    target.dispatchEvent(new view.PointerEvent(type,{bubbles:true,button:0,
+      isPrimary:true,pointerId:1,pointerType:device,clientX:r.left+r.width*x,clientY:r.top+r.height*.8}));
+  }
+  if (game==='hop') {
+    await snap(y=>y>.63);
+    key(' ');
+    await snap(y=>y<.31);
+    await snap(y=>y>.64);
+  } else {
+    await snap(x=>Math.abs(x-.5)<.04);
+    if (game==='drive') {
+      key('ArrowLeft');
+    } else {
+      press(el('left'),'pointerdown',.5,'touch');
+      press(el('left'),'pointerup',.5,'touch');
+    }
+    await snap(x=>x<.29);
+    if (game==='drive') {
+      press(el('screen'),'pointerdown',.25);
+      press(el('screen'),'pointermove',.75);
+      press(el('screen'),'pointerup',.75);
+    } else {
+      key('d');
+      key('ArrowRight');
+    }
+    await snap(x=>x>.71);
+  }
+  if (el('screen').dataset.state==='playing') el('run').click();
+  label.textContent = title+' · '+measures.join(' → ');
+}
+
+run.onclick = async () => {
+  run.disabled = true;
+  results.replaceChildren();
+  try {
+    for (const [game,title] of [['drive','Little Driver'],['catch','Fruit Catch'],['hop','Bunny Hop']]) {
+      await test(game,title);
+    }
+    statusLine.textContent = 'Passed · all three players moved';
+  } catch (error) {
+    statusLine.textContent = 'Check failed. '+error.message;
+  } finally { run.disabled = false; }
+};
+</script>
+</html>
