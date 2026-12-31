@@ -72,7 +72,7 @@ async function render() {
     frame.width = width;
     frame.height = height;
     frame.title = width + ' × ' + height;
-    frame.src = '../index.html?v=4#' + view.value;
+    frame.src = '../index.html?v=5#' + view.value;
     frame.onload = async () => {
       await frame.contentDocument.fonts.ready;
       const errors = check(frame);
@@ -93,7 +93,7 @@ document.querySelector('button').onclick = async function () {
       const frame = document.createElement('iframe');
       frame.width = width;
       frame.height = height;
-      frame.src = '../index.html?v=4#' + option.value;
+      frame.src = '../index.html?v=5#' + option.value;
       frame.style.position = 'absolute';
       frame.style.opacity = 0;
       frame.style.pointerEvents = 'none';

@@ -6,6 +6,8 @@
   gap:calc(2.7 * var(--u)) calc(2 * var(--u));
 }
 .picker .caption { font-size:min(10.1cqw,15cqh) }
+[data-play=odd] .drawing i { font-size:min(24cqw,37cqh) }
+[data-play=odd] .drawing i:nth-child(2) { font-size:min(28cqw,42cqh) }
 .picker .drawing img { width:90%; height:60cqh; object-fit:contain; filter:drop-shadow(0 1.6cqh #463f8540) }
 [data-play=patterns] { --light:#62dfaf; --dark:#09a390; --label:#037b68 }
 [data-play=shapes] { --light:#8ca7ff; --dark:#4956dc; --label:#4147b9 }
@@ -86,7 +88,8 @@
   font:normal min(8.3cqw,33cqh)/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
   margin-bottom:min(1.6cqw,5cqh);
 }
-.wagon:nth-child(2n) { border-color:#1884cd }
+.wagon.type0 { border-color:#1884cd }
+.wagon.type2 { border-color:#26a876 }
 .wagon::before,.wagon::after {
   content:""; width:29%; aspect-ratio:1; border-radius:50%; background:radial-gradient(#eee 26%,#494576 29%);
   position:absolute; bottom:-22%;
@@ -157,7 +160,7 @@
 }
 .plot.bloom svg { animation:pop .45s ease-out }
 .plot span {
-  display:flex; gap:1cqw; align-items:center; padding:0 1.5cqw; height:21%;
+  position:absolute; bottom:0; display:flex; gap:1cqw; align-items:center; padding:0 1.5cqw; height:21cqh;
   align-self:end; background:white; border-radius:60px; z-index:2; margin-bottom:3cqh;
   font-size:min(6cqw,14cqh); color:#433987;
 }
@@ -205,7 +208,6 @@
   .picker .caption { font-size:min(10.5cqw,15cqh) }
   [data-game=home] .sun,[data-game=home] .bee,[data-game=home] .friend { visibility:hidden }
   #field.discover { width:min(78vw,111svh); height:56svh }
-  .geometry .choice:only-child { grid-column:1 / -1 }
   [data-game=shapes] #field.discover,[data-game=puzzle] #field.discover {
     grid-template-columns:55% 41%; grid-template-rows:100%; justify-content:space-between; align-items:center;
   }

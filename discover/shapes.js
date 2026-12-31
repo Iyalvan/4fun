@@ -13,8 +13,8 @@ const shapeArt = (() => {
     star: '<path d="m0-44 13 28 31 4-23 22 6 31-27-15-27 15 6-31-23-22 31-4Z"/>'
   };
 
-  function piece(kind, state, x = 0, y = 0, scale = 1) {
-    const fill = state === 'filled' ? colours[kind] : '#fff';
+  function piece(kind, state, x = 0, y = 0, scale = 1, palette = colours) {
+    const fill = state === 'filled' ? palette[kind] : '#fff';
     return `<g class="slot ${state}" fill="${fill}" transform="translate(${x} ${y}) scale(${scale})">${pieces[kind]}</g>`;
   }
 
@@ -41,8 +41,9 @@ const shapeArt = (() => {
       holes: [['square',222,145,.77],['circle',146,152,.37],['star',180,59,.54]]
     },
     {
-      name:'boat', sky:'#a2e8ff',
-      detail: `<path d="M0 177Q34 157 76 178T156 178T236 178T316 178T396 178V240H0" fill="#199bdf"/>
+      name:'boat', sky:'#a2e8ff', palette:{...colours, circle:'#ffce29'},
+      detail: `<path d="M51 6v5M51 81v5M11 46h5m70 0h5M23 18l4 4m48 48 4 4M23 74l4-4m48-48 4-4" stroke="#ffb51d" stroke-width="5" fill="none"/>
+        <path d="M0 177Q34 157 76 178T156 178T236 178T316 178T396 178V240H0" fill="#199bdf"/>
         <path d="M63 143H292L251 191H111Z" fill="#4c54be"/>
         <path d="M169 142V23" stroke="#70483e" stroke-width="9"/>
         <path d="M162 28 92 130H162" fill="#ffed90"/>
@@ -62,13 +63,13 @@ const shapeArt = (() => {
   ];
   function draw(picture, step) {
     const slots = picture.holes.map(([kind,x,y,scale], index) =>
-      piece(kind, index < step ? 'filled' : index === step ? 'active' : 'later', x, y, scale));
+      piece(kind, index < step ? 'filled' : index === step ? 'active' : 'later', x, y, scale, picture.palette));
     return `<svg class="blueprint" viewBox="0 0 360 232" role="img" aria-label="${picture.name}" stroke-linejoin="round" stroke-linecap="round">
       <rect width="360" height="232" rx="18" fill="${picture.sky}"/>${picture.detail}${slots.join('')}
     </svg>`;
   }
-  function tile(kind) {
-    return `<svg viewBox="-56 -56 112 112" aria-hidden="true" stroke-linejoin="round">${piece(kind, 'filled')}</svg>`;
+  function tile(kind, picture) {
+    return `<svg viewBox="-56 -56 112 112" aria-hidden="true" stroke-linejoin="round">${piece(kind, 'filled', 0, 0, 1, picture.palette)}</svg>`;
   }
   return { shapes, pictures, draw, tile };
 })();

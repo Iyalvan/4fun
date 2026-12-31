@@ -96,7 +96,7 @@ const discover = (() => {
     const engine = make('img', 'engine', train);
     engine.alt = '';
     engine.src = 'discover/train.svg';
-    for (const digit of digits) make('span', 'wagon', train, objects[digit][0]);
+    for (const digit of digits) make('span', 'wagon type' + digit, train, objects[digit][0]);
     const blank = make('span', 'wagon missing', train, '?');
     const sequence = digits.map(i => objects[i][1]).join(', ');
     train.setAttribute('role', 'img');
@@ -105,6 +105,7 @@ const discover = (() => {
     choose(level < 2 ? [0,1] : [0,1,2], goal, 'cargo', i => objects[i][1], i => objects[i][0], () => {
       blank.textContent = objects[goal][0];
       blank.classList.remove('missing');
+      blank.classList.add('type' + goal);
       train.classList.add('depart');
       const word = objects[goal][1];
       finish('All aboard!', 'You finished five trains!', 'Yes! ' + word + '!');
@@ -125,7 +126,7 @@ const discover = (() => {
       const other = shuffle(shapeArt.shapes.filter(s => s !== target)).slice(0, level === 0 ? 1 : 2);
       const prompt = 'Find the ' + target + '!';
       ask(prompt, step === 0 ? 'Build a ' + picture.name + '. ' + prompt : prompt);
-      const tray = choose([target, ...other], target, 'geometry', s => s, shapeArt.tile, () => {
+      const tray = choose([target, ...other], target, 'geometry', s => s, kind => shapeArt.tile(kind, picture), () => {
         scene.innerHTML = shapeArt.draw(picture, step + 1);
         tone(660, .17);
         pause(440, () => {
