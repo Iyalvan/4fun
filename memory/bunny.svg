@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+<defs>
+<radialGradient id="fur" cx=".5" cy=".3" r=".71"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fffcf9"/><stop offset="1" stop-color="#f4dedb"/></radialGradient>
+<g id="eye">
+  <ellipse rx="10.5" ry="14" fill="#482d3e"/>
+  <ellipse cx="1.5" cy="5" rx="7" ry="7.5" fill="#673941"/>
+  <circle cx="-3" cy="-6" r="4" fill="#fff"/><circle cx="4" cy="4" r="2" fill="#fff"/>
+</g>
+<linearGradient id="bush" x2=".1" y2="1"><stop stop-color="#9ce544"/><stop offset="1" stop-color="#3fbf5d"/></linearGradient>
+<linearGradient id="leaf" x2=".4" y2="1"><stop stop-color="#5ad971"/><stop offset="1" stop-color="#17a969"/></linearGradient>
+<g id="flower">
+  <path fill="#fff" d="M0 -6C-13 -25 13 -25 0 -6C16 -24 24 1 6 -2C29 7 8 23 4 5C9 27 -14 25 -5 4C-23 19 -29 -4 -6 -2C-30 -10 -9 -29 0 -6"/>
+  <circle r="7.5" fill="#ffbf24"/>
+</g>
+<g id="plants">
+  <path d="M-10 270C-9 221 74 225 82 264C95 245 129 238 149 267Q175 247 197 274Q238 238 268 279Q322 246 335 298L357 361H-12Z" fill="url(#bush)"/>
+  <path d="M-4 225Q58 228 76 298Q73 244 105 238Q121 265 98 311Q122 280 154 286Q139 346 67 347L-8 357" fill="url(#leaf)"/>
+  <path d="M89 344Q152 278 206 308Q228 281 268 310Q334 280 360 330V367H-10V320Q45 284 89 344" fill="url(#leaf)"/>
+  <path d="M169 305Q147 263 174 281L186 301Q189 267 207 273Q215 279 195 300M311 316Q285 292 292 277Q308 274 316 300Q332 273 343 284Q349 293 311 316" fill="#a7ed62"/>
+  <path d="M15 317q20 2 34 20M88 266q3 15-3 27M17 246q28 14 34 30" stroke="#94ed7b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <use href="#flower" transform="translate(133 310) rotate(23) scale(.95)"/>
+  <use href="#flower" transform="translate(288 336) rotate(-12) scale(.6)"/>
+  <circle cx="238" cy="322" r="5" fill="#dcf866"/><circle cx="248" cy="333" r="3" fill="#dcf866"/>
+</g>
+</defs>
+<g transform="translate(8 5) rotate(11 155 209)">
+ <path d="M107 166C32 76 66 12 100 31Q137 47 156 160M179 151C183 37 252-19 258 49Q260 100 205 176" fill="url(#fur)"/>
+ <path d="M116 145C67 53 96 10 132 146M192 141C220 25 271 25 208 144" fill="#ffb2bc"/>
+ <path d="M115 252Q87 275 91 318L235 323Q237 273 208 252" fill="url(#fur)"/>
+ <path d="M69 182C81 98 226 87 247 178C293 271 195 272 163 272C116 272 31 258 69 182" fill="url(#fur)"/>
+ <path d="M153 129q4-22 26-26l-6 12q16-11 28-1l-26 17" fill="white"/>
+ <use href="#eye" x="123" y="193"/><use href="#eye" x="206" y="193"/>
+ <ellipse cx="99" cy="218" rx="18" ry="11" fill="#ffb6bc"/><ellipse cx="229" cy="218" rx="18" ry="11" fill="#ffb6bc"/>
+ <path d="M156 206Q165 201 174 206Q165 220 156 206" fill="#d56975"/>
+ <path d="M151 216Q160 223 165 213Q171 223 179 216" stroke="#633e49" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<use href="#plants"/>
+<g fill="url(#fur)"><ellipse cx="119" cy="267" rx="24" ry="19" transform="rotate(-15 119 267)"/><ellipse cx="212" cy="270" rx="24" ry="19" transform="rotate(20 212 270)"/></g>
+<path d="M110 275l-1-7m13 5-2-8m85 9 1-7m10 10 2-7" stroke="#ebd2cd" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#87dcff">
+  <meta name="description" content="Flip two cards and find the matching animals, numbers or letters. A little memory game for kids.">
+  <title>Memory Fun! · 4fun</title>
+  <link rel="icon" href="memory/star.svg">
+  <link rel="preload" href="assets/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="memory/game.css">
+  <script src="memory/game.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="speak" viewBox="0 0 32 32">
+        <path d="M4 11h4l7-6q3-2 3 2v18q0 4-3 2l-7-6H4q-2 0-2-2v-6q0-2 2-2Z"/>
+        <path class="wave" d="M22 11q4 5 0 10M26 6q8 10 0 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="note" viewBox="0 0 32 32">
+        <path d="M9 7q0-2 2-2.4l15-2.5Q29 1.5 29 4v17c0 6-11 8-11 2 0-3.4 3.7-5.5 7-5v-9l-12 2v13c0 6-11 8-11 2 0-3.6 4-5.5 7-5Z"/>
+      </symbol>
+      <symbol id="gear" viewBox="0 0 32 32">
+        <path fill-rule="evenodd" d="M14 2h4q1 0 1.4 1.4l.6 2.5 2 .9 2.3-1.4q1.2-.7 2.3.5l1.6 1.7q1 1 .4 2.1l-1.4 2.5.8 2 2 .4q1.5.4 1.5 1.7v2.5q0 1.3-1.5 1.7l-2.3.6-.9 1.8 1.3 2.1q.7 1.3-.5 2.4L26 29q-1 1-2.3.4L21.5 28l-2.1.8-.6 2q-.3 1.2-1.7 1.2h-2.6q-1.4 0-1.7-1.2l-.6-2-2.1-.8-2.2 1.4q-1.3.6-2.3-.4L4 27.4q-1.2-1.1-.5-2.4l1.3-2.1-.9-1.8-2.3-.6Q.1 20.1.1 18.8v-2.5q0-1.3 1.5-1.7l2-.4.8-2L3 9.7q-.6-1.1.4-2.1L5 5.9q1.1-1.2 2.3-.5l2.3 1.4 2-.9.6-2.5Q12.6 2 14 2ZM21.5 17a5.7 5.7 0 1 0-11.4 0 5.7 5.7 0 1 0 11.4 0" transform="translate(.6 -.4) scale(.97)"/>
+      </symbol>
+      <symbol id="paw" viewBox="0 0 32 32">
+        <ellipse cx="11" cy="7" rx="3.7" ry="5" transform="rotate(-13 11 7)"/>
+        <ellipse cx="21" cy="7" rx="3.7" ry="5" transform="rotate(13 21 7)"/>
+        <ellipse cx="5" cy="15" rx="3.4" ry="4.6" transform="rotate(-21 5 15)"/>
+        <ellipse cx="27" cy="15" rx="3.4" ry="4.6" transform="rotate(21 27 15)"/>
+        <path d="M16 14c-5 0-11 8-11 12 0 6 8 2 11 2s11 4 11-2c0-4-6-12-11-12"/>
+      </symbol>
+      <symbol id="mix" viewBox="0 0 32 32">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+          <path d="M3 24c12 0 11-16 21-16h4l-5-5m5 5-5 5M3 8q4 0 7 3m9 10q2 3 6 3h3l-5 5m5-5-5-5"/>
+        </g>
+      </symbol>
+      <symbol id="eye" viewBox="0 0 32 32">
+        <path d="M1 16q14-23 30 0Q16 39 1 16" fill="white" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="16" cy="16" r="6"/><circle fill="white" cx="18" cy="14" r="2"/>
+      </symbol>
+      <symbol id="again" viewBox="0 0 32 32">
+        <path d="M5 13a11.5 11.5 0 1 1 1.5 10M4 5v9h9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div id="scene" aria-hidden="true">
+    <img src="memory/sun.svg" class="sun" alt="">
+    <img src="memory/cloud.svg" class="cloud left" alt="">
+    <img src="memory/cloud.svg" class="cloud right" alt="">
+    <img src="memory/cloud.svg" class="cloud far" alt="">
+    <img src="memory/bee.svg" class="bee" alt="">
+    <img src="memory/hills.svg" class="hills" alt="">
+    <img src="memory/bunny.svg" class="friend bunny" alt="">
+    <img src="memory/fox.svg" class="friend fox" alt="">
+  </div>
+  <header>
+    <div class="score"><img src="memory/star.svg" alt=""><span id="count">0 / 3</span> <span class="unit">pairs</span></div>
+    <div class="options">
+      <button class="circle" id="sound" title="Voice and sounds" aria-label="Voice and sounds" aria-pressed="true"><svg aria-hidden="true"><use href="#speak"/></svg></button>
+      <button class="circle" id="music" title="Music" aria-label="Music" aria-pressed="false"><svg aria-hidden="true"><use href="#note"/></svg></button>
+      <button class="circle" id="settings" title="Game settings" aria-label="Game settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gear"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1><img src="memory/title.svg" alt="Memory Fun!"></h1>
+      <p>Tap two cards to find a match!</p>
+    </div>
+    <div class="modes" role="group" aria-label="Choose cards">
+      <button data-mode="animals" aria-pressed="true"><svg aria-hidden="true"><use href="#paw"/></svg>Animals</button>
+      <button data-mode="numbers" aria-pressed="false"><b aria-hidden="true">123</b>Numbers</button>
+      <button data-mode="letters" aria-pressed="false"><b aria-hidden="true">ABC</b>Letters</button>
+      <button data-mode="mixed" aria-pressed="false"><svg aria-hidden="true"><use href="#mix"/></svg>Mixed</button>
+    </div>
+    <div id="board" data-pairs="3" role="group" aria-label="Memory cards"></div>
+    <div class="controls">
+      <button id="peek"><svg aria-hidden="true"><use href="#eye"/></svg>Peek</button>
+      <button id="restart"><svg aria-hidden="true"><use href="#again"/></svg>New game</button>
+    </div>
+    <div id="status" class="sr" role="status"></div>
+  </main>
+  <dialog id="sizes" aria-labelledby="sizeTitle">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2 id="sizeTitle">How many pairs?</h2>
+    <p>Pick a size to start a new game.</p>
+    <div id="choices">
+      <button data-size="2" aria-pressed="false">2<span>pairs</span></button>
+      <button data-size="3" aria-pressed="true">3<span>pairs</span></button>
+      <button data-size="6" aria-pressed="false">6<span>pairs</span></button>
+    </div>
+  </dialog>
+  <dialog id="win" aria-labelledby="winTitle">
+    <div class="prize" aria-hidden="true"><img src="memory/star.svg" alt=""><img src="memory/star.svg" alt=""><img src="memory/star.svg" alt=""></div>
+    <h2 id="winTitle">Great job!</h2>
+    <p id="result"></p>
+    <button id="play"><svg aria-hidden="true"><use href="#again"/></svg>Play again</button>
+    <button id="look">See my cards</button>
+  </dialog>
+</body>
+</html>

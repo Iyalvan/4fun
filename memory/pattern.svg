@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180">
+<g fill="white" opacity=".16">
+ <path id="spark" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12"/>
+ <use href="#spark" x="32" y="52"/><use href="#spark" transform="translate(151 28) scale(.75)"/>
+ <use href="#spark" transform="translate(168 112) scale(1.15)"/><use href="#spark" transform="translate(55 149) scale(.8)"/>
+ <circle cx="73" cy="23" r="4"/><circle cx="25" cy="93" r="3.2"/><circle cx="169" cy="66" r="4.5"/><circle cx="139" cy="147" r="3.5"/><circle cx="191" cy="151" r="3"/><circle cx="18" cy="150" r="5"/>
+</g>
+</svg>
