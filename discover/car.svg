@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" stroke-linejoin="round" stroke-linecap="round">
+<rect width="200" height="200" fill="#a4eaff"/><circle cx="162" cy="35" r="25" fill="#ffd92b"/>
+<path d="M8 46Q6 32 23 32Q37 7 55 34Q80 32 77 46" fill="white"/>
+<path d="M0 99Q80 46 200 101V160H0" fill="#8dd459"/>
+<path d="M0 146H200V200H0" fill="#585591"/><path d="M0 183H200" stroke="white" stroke-dasharray="32 20" stroke-width="6"/>
+<path d="M16 128C15 101 28 105 40 94L62 59Q69 53 86 53H120Q141 53 156 93Q189 95 190 130Q190 151 164 151H32Q11 151 16 128" fill="#ff5049"/>
+<path d="M53 96 71 66H91V96M102 66H124Q135 71 142 96H102" fill="#ddf8ff"/>
+<path d="M15 120H26M170 120H185" stroke="#ffe454" stroke-width="13"/>
+<g fill="#bed5fb" stroke="#302b57" stroke-width="12"><circle cx="51" cy="146" r="19"/><circle cx="150" cy="146" r="19"/></g>
+<g transform="translate(100 117) scale(.78)"><g fill="#3d2942"><ellipse rx="5" ry="7" cx="-23"/><ellipse rx="5" ry="7" cx="23"/></g>
+<g fill="#fff"><circle r="1.8" cx="-24" cy="-3"/><circle r="1.8" cx="22" cy="-3"/></g>
+<path d="M-8 8Q0 19 8 8" stroke="#3d2942" stroke-width="4" fill="none"/>
+<g fill="#fb9196"><ellipse cx="-34" cy="9" rx="9" ry="5"/><ellipse cx="34" cy="9" rx="9" ry="5"/></g></g>
+</svg>

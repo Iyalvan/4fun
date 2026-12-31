@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 168" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <g id="tin">
+  <path d="M9 21H83L77 90Q46 107 15 90Z" fill="#fff" stroke="white" stroke-width="3"/>
+  <path d="M10 31H82L78 75Q47 91 14 75Z" fill="currentColor"/>
+  <ellipse cx="46" cy="21" rx="42" ry="16" fill="white"/>
+  <ellipse cx="46" cy="20" rx="36" ry="11" fill="currentColor"/>
+  <path d="M23 26v15m12-13v6" stroke="currentColor" stroke-width="8"/>
+  <path d="M27 17q8-4 17-4" stroke="white" stroke-width="4" opacity=".7"/>
+ </g>
+</defs>
+<g transform="translate(15 27) rotate(-11 46 55)" color="#ff4354"><use href="#tin"/></g>
+<path d="M133 78 173 22" stroke="#60388b" stroke-width="16"/>
+<path d="m163 38 11-16" stroke="#d6e6f9" stroke-width="17"/>
+<path d="M166 18Q169 0 200 1Q186 12 186 23Q180 35 166 18" fill="#ffd848"/>
+<g transform="translate(100 35) rotate(10 46 55)" color="#397ced"><use href="#tin"/></g>
+<g transform="translate(61 65)" color="#ffcc1b"><use href="#tin"/></g>
+</svg>

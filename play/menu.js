@@ -2,7 +2,8 @@
 
 const titles = {
   home: 'Choose a game', memory: 'Memory Fun', count: 'Count Along',
-  odd: 'Odd One Out', pop: 'Bubble Pop'
+  odd: 'Odd One Out', pop: 'Bubble Pop', patterns: 'Pattern Train',
+  shapes: 'Shape Builder', puzzle: 'Picture Puzzle', colours: 'Colour Garden'
 };
 let current;
 
@@ -10,12 +11,14 @@ function instructions() {
   if (current === 'home') return 'Choose a game!';
   if (current === 'memory') return 'Tap two cards to find a match!';
   if (current === 'pop') return 'Pop the bubbles to find the animals!';
+  if (discover.has(current)) return discover.instruction();
   return $('question').textContent;
 }
 
 function replay() {
   $('win').close();
   if (current === 'memory') memoryGame.start();
+  else if (discover.has(current)) discover.start(current);
   else activities.start(current);
 }
 
@@ -24,11 +27,13 @@ function openGame(name, fromTap = false) {
   window.speechSynthesis?.cancel();
   memoryGame.stop();
   activities.stop();
+  discover.stop();
   $('sizes').close();
   $('win').close();
   $('status').textContent = '';
   current = Object.hasOwn(titles, name) ? name : 'home';
   document.body.dataset.game = current;
+  $('field').classList.toggle('discover', discover.has(current));
   document.title = titles[current] + ' · 4fun';
   const home = current === 'home';
   const memory = current === 'memory';
