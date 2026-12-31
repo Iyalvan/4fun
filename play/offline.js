@@ -15,6 +15,7 @@
     };
     badge.dataset.state = state;
     [message.textContent,description.textContent] = captions[state];
+    badge.setAttribute('aria-label', message.textContent + '. Offline setup');
     $('retrySave').hidden = state !== 'retry';
   }
 

@@ -5,7 +5,7 @@ const arcade = (() => {
   const modes = {
     drive: ['Dodge the cars!', 'Move the blue car left or right to dodge the traffic!', 8, 'You drove past eight cars!'],
     catch: ['Catch the fruit!', 'Move the basket under the fruit!', 6, 'You filled the fruit basket!'],
-    hop: ['Jump over the logs!', 'Tap the bunny to jump over the logs!', 5, 'You hopped over all five logs!'],
+    hop: ['Jump over the logs!', 'When you see the arrow, tap to jump over the log!', 5, 'You hopped over all five logs!'],
     stars: ['Tap the gold star!', 'Find and tap each gold star!', 9, 'Nine stars! You lit up the sky!']
   };
   const area = $('screen');
@@ -15,7 +15,7 @@ const arcade = (() => {
   const star = $('goldStar');
   const lanes = [25,50,75];
   let game, frame, last, state, score, lane, target, time, distance, jumping, freeze, streak, stumble;
-  let startX, lastStar;
+  let startX, lastStar, helpJump;
 
   function text(line) {
     $('arcadeTip').textContent = line;
@@ -41,7 +41,7 @@ const arcade = (() => {
   }
 
   function spawn(first = false) {
-    time = first ? .12 : 0;
+    time = first ? .19 : 0;
     obstacle.hidden = false;
     if (game === 'drive') {
       // Give the child at least one open neighbouring lane on every pass.
@@ -66,7 +66,15 @@ const arcade = (() => {
     }
   }
 
+  function cue(jump) {
+    const value = jump ? 'jump' : '';
+    if (area.dataset.cue === value) return;
+    area.dataset.cue = value;
+    $('arcadePad').dataset.cue = value;
+  }
+
   function feedback(success) {
+    cue(false);
     if (success) {
       score++;
       update();
@@ -80,10 +88,11 @@ const arcade = (() => {
         return;
       }
     } else {
+      if (game === 'hop') helpJump = true;
       stumble = Math.min(stumble + .45,1.4);
       tone(290, .12);
       $('bonus').textContent = game === 'hop' ? '↑' : game === 'catch' ? (target < lane ? '←' : '→') : lane === 2 ? '←' : '→';
-      text(game === 'catch' ? 'Under the fruit!' : game === 'hop' ? 'Jump a little earlier!' : 'Try the next lane!');
+      text(game === 'catch' ? 'Under the fruit!' : game === 'hop' ? 'Tap when you see ↑' : 'Try the next lane!');
     }
     freeze = success ? .38 : .9;
     area.dataset.feedback = success ? 'yes' : 'again';
@@ -94,8 +103,12 @@ const arcade = (() => {
     if (state !== 'playing' || !game) return;
     const dt = last === null ? 0 : Math.max(0,Math.min((now-last)/1000,.05));
     last = now;
+    // Give a first-time driver extra time to steer. Keep the jump arc in
+    // sync with log speed so that a tap on the cue always clears the log.
+    const duration = (game === 'hop' ? 2.9 : score === 0 ? 5 : 3.65)
+      + stumble - Math.min(.65,score*.1);
     if (jumping >= 0) {
-      jumping += dt / 1.35;
+      jumping += dt / (duration * .56);
       if (jumping > 1) jumping = -1;
     }
     if (freeze > 0) {
@@ -106,9 +119,12 @@ const arcade = (() => {
         spawn();
       } else if (game === 'hop') position();
     } else {
-      const duration = (game === 'hop' ? 2.9 : 3.65) + stumble - Math.min(.65,score*.1);
-      distance = (distance + dt * 120/duration) % 10000;
-      time += dt / duration;
+      // After a miss the next log waits until the child jumps on the cue.
+      const waiting = game === 'hop' && helpJump && time >= .48;
+      if (!waiting) {
+        distance = (distance + dt * 120/duration) % 10000;
+        time += dt / duration;
+      }
       area.style.setProperty('--scroll', distance + 'cqh');
       position();
       if (game === 'drive') {
@@ -118,6 +134,7 @@ const arcade = (() => {
         if (time >= .742 && time <= .862 && lane === target) feedback(true);
         else if (time > .862) feedback(false);
       } else {
+        cue(jumping < 0 && time >= .33 && time <= .59);
         if (time > .64 && time < .795 && (jumping < .068 || jumping > .932)) feedback(false);
         else if (time >= .98) feedback(true);
       }
@@ -146,6 +163,8 @@ const arcade = (() => {
     play();
     if (game === 'hop') {
       if (jumping >= 0 || freeze > 0) return;
+      if (time >= .33) helpJump = false;
+      cue(false);
       jumping = 0;
       tone(640,.12);
     } else if (game !== 'stars') {
@@ -218,6 +237,8 @@ const arcade = (() => {
     game = which;
     score = distance = freeze = stumble = streak = 0;
     jumping = -1;
+    helpJump = false;
+    cue(false);
     lastStar = undefined;
     area.dataset.feedback = '';
     area.style.setProperty('--scroll','0cqh');

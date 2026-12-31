@@ -113,3 +113,12 @@
   #arcadePad #run { left:calc(100% + 3vw); top:8% }
   #arcadePad #jump { font-size:min(3.1vw,5svh) }
 }
+
+#screen[data-state=playing][data-cue=jump]::after {
+  content:""; position:absolute; left:22%; top:40%; transform:translate(-50%,-50%);
+  width:18cqmin; height:20cqmin; pointer-events:none;
+  background:#6538ce; clip-path:polygon(50% 0,100% 50%,67% 50%,67% 100%,33% 100%,33% 50%,0 50%);
+}
+#arcadePad[data-running=true][data-cue=jump] #jump {
+  background:#ffe358; color:#5222b6; box-shadow:0 4px #f29315,0 0 0 4px white;
+}

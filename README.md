@@ -19,7 +19,7 @@ The speaker controls spoken prompts and effects. Speech needs an English voice i
 | --- | --- | --- |
 | Arcade | [Little Driver](https://iyalvan.github.io/4fun/#drive) | Steer the blue car past eight cars. Tap a lane, swipe, or use the arrow buttons. A bump slows down the traffic and keeps your stars. |
 | Arcade | [Fruit Catch](https://iyalvan.github.io/4fun/#catch) | Move the basket under six falling fruits. |
-| Arcade | [Bunny Hop](https://iyalvan.github.io/4fun/#hop) | Tap the screen to hop over five logs. |
+| Arcade | [Bunny Hop](https://iyalvan.github.io/4fun/#hop) | Tap when the arrow appears to hop over five logs. After a miss, the next log waits for you. |
 | Arcade | [Star Tap](https://iyalvan.github.io/4fun/#stars) | Find nine stars at your own pace. |
 | Puzzles | [Memory Fun](https://iyalvan.github.io/4fun/#memory) | Tap two cards to find a pair. Choose animals, numbers, letters or a mix. Peek briefly reveals the hidden cards. The gear offers 2, 3 or 6 pairs. |
 | Puzzles | [Odd One Out](https://iyalvan.github.io/4fun/#odd) | Spot the animal that looks different. After two misses the game highlights it. |
