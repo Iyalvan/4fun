@@ -1,19 +1,23 @@
 # 4fun
 
-[Play Memory Fun!](https://iyalvan.github.io/4fun/)
+[Choose a game](https://iyalvan.github.io/4fun/) on a phone, tablet or computer. Every game uses taps, with no time limit, sign-in, ads or score penalties.
 
-A small collection starting with one matching game for little hands. Open the page and tap two cards. Matching cards stay up and earn a star. Peek shows the remaining cards for a moment. There is no timer or score penalty.
+| Game | How to play |
+| --- | --- |
+| [Memory Fun](https://iyalvan.github.io/4fun/#memory) | Tap two cards to find a pair. Choose animals, numbers, letters or a mix. Peek briefly reveals the hidden cards. The gear offers 2, 3 or 6 pairs. |
+| [Count Along](https://iyalvan.github.io/4fun/#count) | Tap the objects to count them, then choose a number. Each round covers 1 to 5. |
+| [Odd One Out](https://iyalvan.github.io/4fun/#odd) | Spot the animal that looks different. After two misses the game highlights it. |
+| [Bubble Pop](https://iyalvan.github.io/4fun/#pop) | Tap any bubble to meet an animal. Pop all nine to finish. |
 
-- Choose animals, numbers, letters or a mix of all three.
-- Use the gear to pick 2, 3 or 6 pairs. The default is 3.
-- The speaker controls card names and sound effects. The music note controls the optional music. Speech uses the voices available in the browser.
+The house returns to the game picker. The speaker controls spoken prompts and effects. The music note controls optional music separately. Speech depends on the voices available in the browser. All artwork, code and fonts load from this site. The games store no player data.
 
-## Local play
+## Development
 
-Open `index.html` in a browser or run `python3 -m http.server 8000` from this directory and visit <http://localhost:8000/>. No build, account, analytics or external asset requests.
+Run `python3 -m http.server 8000` and open <http://localhost:8000/>. There is no build step. GitHub Pages publishes the root of `main`. Use relative URLs to support the project path.
 
-## Adding another game
-
-The home page opens Memory Fun directly. Its styles, game logic and artwork are in `memory/`. Keep future games in sibling directories and link them from the home page when there is a second game to choose from. Use relative asset paths so the site also works at `/4fun/`.
+- `index.html` contains the picker, game boards and dialogs.
+- `memory/` contains Memory Fun and the original illustrated scene.
+- `play/` contains the menu, common audio and celebration, and the shorter activities.
+- [Layout checks](tests/layout.html) preview phone and tablet sizes. Run checks tests each screen for overflow, covered controls and tap targets smaller than 44 CSS pixels.
 
 The bundled [Fredoka font](https://github.com/google/fonts/tree/main/ofl/fredoka) is distributed under the [SIL Open Font License](assets/OFL.txt).

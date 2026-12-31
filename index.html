@@ -4,14 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#87dcff">
-  <meta name="description" content="Flip two cards and find the matching animals, numbers or letters. A little memory game for kids.">
-  <title>Memory Fun! · 4fun</title>
+  <meta name="description" content="Play four little games with matching cards, counting, animals and bubbles.">
+  <title>4fun · Choose a game</title>
   <link rel="icon" href="memory/star.svg">
   <link rel="preload" href="assets/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="memory/game.css">
+  <link rel="stylesheet" href="play/games.css">
+  <script src="play/common.js" defer></script>
   <script src="memory/game.js" defer></script>
+  <script src="play/games.js" defer></script>
+  <script src="play/menu.js" defer></script>
 </head>
-<body>
+<body data-game="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="speak" viewBox="0 0 32 32">
@@ -56,14 +60,43 @@
     <img src="memory/fox.svg" class="friend fox" alt="">
   </div>
   <header>
-    <div class="score"><img src="memory/star.svg" alt=""><span id="count">0 / 3</span> <span class="unit">pairs</span></div>
+    <div class="progress" hidden>
+      <button id="homeButton" aria-label="All games" title="All games" class="circle">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 14 14 3q2-2 4 0l12 11q3 4-2 4h-1v8q0 3-3 3h-5V19h-6v10H8q-3 0-3-3v-8H4q-5 0-2-4"/></svg>
+      </button>
+      <div class="score"><img src="memory/star.svg" alt=""><span id="count">0 / 3</span> <span class="unit">pairs</span></div>
+    </div>
     <div class="options">
       <button class="circle" id="sound" title="Voice and sounds" aria-label="Voice and sounds" aria-pressed="true"><svg aria-hidden="true"><use href="#speak"/></svg></button>
       <button class="circle" id="music" title="Music" aria-label="Music" aria-pressed="false"><svg aria-hidden="true"><use href="#note"/></svg></button>
-      <button class="circle" id="settings" title="Game settings" aria-label="Game settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gear"/></svg></button>
+      <button class="circle" id="settings" hidden title="Game settings" aria-label="Game settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gear"/></svg></button>
     </div>
   </header>
-  <main>
+  <main id="home">
+    <div class="intro">
+      <h1><img src="play/home.svg" alt="4fun"></h1>
+      <p>Choose a game!</p>
+    </div>
+    <div class="picker">
+      <button data-play="memory">
+        <span class="drawing" aria-hidden="true"><i>?</i><i>🦁</i></span>
+        <span class="caption">Memory Fun</span>
+      </button>
+      <button data-play="count">
+        <span class="drawing" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
+        <span class="caption">Count Along</span>
+      </button>
+      <button data-play="odd">
+        <span class="drawing" aria-hidden="true"><i>🐱</i><i>🐸</i><i>🐱</i></span>
+        <span class="caption">Odd One Out</span>
+      </button>
+      <button data-play="pop">
+        <span class="drawing" aria-hidden="true"><i class="orb"></i><i class="orb"></i><i class="orb"></i></span>
+        <span class="caption">Bubble Pop</span>
+      </button>
+    </div>
+  </main>
+  <main id="memoryView" hidden>
     <div class="intro">
       <h1><img src="memory/title.svg" alt="Memory Fun!"></h1>
       <p>Tap two cards to find a match!</p>
@@ -79,8 +112,19 @@
       <button id="peek"><svg aria-hidden="true"><use href="#eye"/></svg>Peek</button>
       <button id="restart"><svg aria-hidden="true"><use href="#again"/></svg>New game</button>
     </div>
-    <div id="status" class="sr" role="status"></div>
   </main>
+  <main id="activity" hidden>
+    <div class="intro">
+      <h1><img id="activityTitle" alt=""></h1>
+      <p id="question" aria-live="polite"></p>
+    </div>
+    <div id="field"></div>
+    <div class="controls">
+      <button id="listen" aria-label="Repeat instructions"><svg aria-hidden="true"><use href="#speak"/></svg>Listen</button>
+      <button id="reset"><svg aria-hidden="true"><use href="#again"/></svg>New game</button>
+    </div>
+  </main>
+  <div id="status" class="sr" role="status"></div>
   <dialog id="sizes" aria-labelledby="sizeTitle">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
     <h2 id="sizeTitle">How many pairs?</h2>
@@ -97,6 +141,7 @@
     <p id="result"></p>
     <button id="play"><svg aria-hidden="true"><use href="#again"/></svg>Play again</button>
     <button id="look">See my cards</button>
+    <button id="allGames">All games</button>
   </dialog>
 </body>
 </html>

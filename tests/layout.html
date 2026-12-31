@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4fun layout checks</title>
+<style>
+  body { font:16px system-ui; background:#f0f3fa; color:#27355b; margin:1rem }
+  form { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-bottom:1rem }
+  select,button { font:inherit; padding:.5rem }
+  section { display:flex; flex-wrap:wrap; align-items:flex-start; gap:1rem }
+  figure { margin:0 }
+  figcaption { margin:0 0 .35rem }
+  iframe { border:0; background:white }
+  .fail { color:#a00 }
+</style>
+<form>
+  <label>Screen <select id="view">
+    <option value="">Menu</option><option value="memory">Memory Fun</option>
+    <option value="count">Count Along</option><option value="odd">Odd One Out</option>
+    <option value="pop">Bubble Pop</option>
+  </select></label>
+  <label>Device <select id="device">
+    <option>Small phones</option><option>Landscape</option><option>Tablets</option>
+  </select></label>
+  <button type="button">Run checks</button>
+  <output></output>
+</form>
+<section></section>
+<script>
+const sizes = [
+  [[320,568],[375,667],[390,844]],
+  [[667,320],[844,390],[568,320]],
+  [[768,1024],[1024,768]]
+];
+const view = document.querySelector('#view');
+const device = document.querySelector('#device');
+const output = document.querySelector('output');
+const section = document.querySelector('section');
+
+function check(frame) {
+  const doc = frame.contentDocument;
+  const root = doc.documentElement;
+  const errors = new Set();
+  if (root.scrollWidth > frame.width || root.scrollHeight > frame.height) errors.add('overflow');
+  const controls = [...doc.querySelectorAll('button')].filter(b => b.offsetWidth);
+  if (!controls.length) errors.add('missing controls');
+  for (const button of controls) {
+    const rect = button.getBoundingClientRect();
+    const label = button.getAttribute('aria-label') || button.innerText;
+    if (rect.height < 43.9 || rect.width < 43.9) errors.add('small target ' + label);
+    const top = doc.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    if (!button.contains(top)) errors.add('covered ' + label);
+  }
+  return [...errors];
+}
+
+async function render() {
+  output.textContent = '';
+  section.replaceChildren();
+  for (const [width, height] of sizes[device.selectedIndex]) {
+    const fig = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = height;
+    frame.title = width + ' × ' + height;
+    frame.src = '../index.html#' + view.value;
+    frame.onload = async () => {
+      await frame.contentDocument.fonts.ready;
+      const errors = check(frame);
+      caption.className = errors.length ? 'fail' : '';
+      caption.textContent = frame.title + ' · ' + (errors.join(', ') || 'OK');
+    };
+    fig.append(caption,frame);
+    section.append(fig);
+  }
+}
+view.onchange = device.onchange = render;
+document.querySelector('button').onclick = async function () {
+  this.disabled = device.disabled = view.disabled = true;
+  const errors = [];
+  let count = 0;
+  for (const option of view.options) {
+    for (const [width,height] of sizes.flat()) {
+      const frame = document.createElement('iframe');
+      frame.width = width;
+      frame.height = height;
+      frame.src = '../index.html#' + option.value;
+      frame.style.position = 'absolute';
+      frame.style.opacity = 0;
+      frame.style.pointerEvents = 'none';
+      const ready = new Promise(resolve => frame.onload = resolve);
+      section.append(frame);
+      await ready;
+      await frame.contentDocument.fonts.ready;
+      for (const issue of check(frame)) errors.push([option.text,width,height,issue].join(' '));
+      frame.remove();
+      output.textContent = ++count + ' screens checked';
+    }
+  }
+  output.textContent += errors.length ? ' · ' + errors.join(' / ') : ' · all passed';
+  this.disabled = device.disabled = view.disabled = false;
+};
+render();
+</script>
+</html>
