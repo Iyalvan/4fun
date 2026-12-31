@@ -77,7 +77,9 @@ const activities = (() => {
     const [picture, word, plural = word + 's'] = items[done];
     const answer = amounts[done];
     let touched = 0;
-    ask('How many ' + plural + '?');
+    const prompt = 'How many ' + plural + '?';
+    $('question').textContent = prompt;
+    speak(done === 0 ? prompt + ' Tap each ' + word + ' to count. Then tap the number.' : prompt);
     const things = document.createElement('div');
     things.className = 'things';
     things.setAttribute('role', 'group');
