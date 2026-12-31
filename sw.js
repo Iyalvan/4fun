@@ -1,5 +1,5 @@
 // Generated list. Run node tools/release.mjs after editing.
-const BUILD = '4c833d596cb7492a';
+const BUILD = 'fad5cfde5082a63b';
 const FILES = [
   "arcade/arcade.css",
   "arcade/arcade.js",

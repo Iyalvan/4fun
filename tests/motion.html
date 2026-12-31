@@ -38,11 +38,12 @@ function position(game,canvas) {
   ctx.clearRect(0,0,size,size);
   ctx.drawImage(canvas,0,0,size,size);
   const pixels = ctx.getImageData(0,0,size,size).data;
-  let sum = 0, count = 0;
+  let sum = 0, count = 0, fruitPixels = 0;
   for (let i=0; i<pixels.length; i+=4) {
     const x = i/4 % size, y = Math.floor(i/4/size);
     const r=pixels[i], g=pixels[i+1], b=pixels[i+2];
     if (pixels[i+3]<180) continue;
+    if (y<size*.55 && r>165 && g<130 && b<130) fruitPixels++;
     const match = game==='hop' ? x<size*.45 && r>240 && g>230 && b>230
       : game==='drive' ? y>size*.68 && b>180 && r<55 && g>75
       : y>size*.72 && r>220 && g>115 && b<140;
@@ -51,6 +52,7 @@ function position(game,canvas) {
       count++;
     }
   }
+  if (game==='catch' && fruitPixels<15) return null;
   return count>20 ? sum/count/size : null;
 }
 

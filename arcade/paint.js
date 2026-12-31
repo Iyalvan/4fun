@@ -45,10 +45,12 @@ const paintArcade = (() => {
   }
 
   function shade(x,y,r,opacity=.22) {
+    ctx.save();
     ctx.fillStyle = 'rgba(33,30,74,' + opacity + ')';
     ctx.beginPath();
     ctx.ellipse(x,y,r,r*.21,0,0,Math.PI*2);
     ctx.fill();
+    ctx.restore();
   }
 
   function paint() {
@@ -78,6 +80,7 @@ const paintArcade = (() => {
         if (drive) {
           sprite(object,x*w,y*h,.191*w,.226*h,Math.PI);
         } else {
+          ctx.fillStyle = '#4a2345';
           ctx.font = Math.round(.157*s) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
