@@ -1,0 +1,91 @@
+#offline {
+  pointer-events:auto;
+  padding:0 .98em; height:max(44px,calc(5.5 * var(--u))); color:#45399d;
+  box-shadow:0 4px 0 #b8dbf0,0 8px 12px #3e77ad24;
+  font-size:clamp(14px,2 * var(--u),21px);
+}
+#offline::before {
+  content:"↓"; display:grid; place-items:center; width:1.38em; height:1.38em;
+  border-radius:50%; background:#8771dd; color:white; font-weight:650;
+}
+#offline[data-state=ready]::before { content:"✓"; background:#1eac6b }
+#offline[data-state=ready] { color:#157956 }
+#offline[data-state=retry]::before { content:"!"; background:#f68532 }
+#installHelp p { margin:.85em 0; line-height:1.32; font-size:clamp(16px,2.1svh,20px) }
+#retrySave { margin:auto; padding:0 1em; background:#7c51f5; color:#fff }
+.categories { display:flex; gap:calc(1.5 * var(--u)); margin-top:calc(2.4 * var(--u)) }
+.categories button {
+  font-size:clamp(16px,2.4 * var(--u),27px); color:#4d42a5;
+  height:var(--control); min-width:calc(14 * var(--u)); padding:0 .9em;
+  box-shadow:0 5px #badff3,0 7px 10px #3284b529;
+}
+.categories button span { font:normal 1.22em/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif }
+.categories button[aria-pressed=true] {
+  background:linear-gradient(#9770ff,#7136de);
+  box-shadow:inset 0 3px #ffffff45,0 5px #5525b6,0 7px 10px #3284b529;
+  color:#fff;
+}
+#home .intro p { font-size:clamp(18px,2.8 * var(--u),30px) }
+#home h1 { width:calc(26 * var(--u)) }
+#home .picker {
+  margin-top:calc(3.3 * var(--u)); width:calc(74 * var(--u)); height:calc(52 * var(--u));
+  grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr));
+}
+[data-game=home] .sun { top:14%; left:6%; width:min(17vw,25svh) }
+[data-game=home] .friend { width:min(24vw,38svh) }
+[data-game=home] .bee { top:35%; right:0; width:min(17vw,23svh) }
+[data-play=drive] { --light:#9c8bfe; --dark:#5a40e4; --label:#5832bd }
+[data-play=catch] { --light:#ffe37e; --dark:#ff993d; --label:#b64913 }
+[data-play=hop] { --light:#8ee967; --dark:#17b778; --label:#107859 }
+[data-play=stars] { --light:#639bff; --dark:#4936bd; --label:#3c43bf }
+[data-play=letters] { --light:#ffa5a4; --dark:#f2486d; --label:#c52a50 }
+[data-play=draw] { --light:#ffd376; --dark:#ff894d; --label:#b33c1d }
+[data-play=faces] { --light:#d795ff; --dark:#9b40e3; --label:#7935be }
+[data-play=maze] { --light:#8ce583; --dark:#08af8d; --label:#027158 }
+[data-play=drive] .drawing { overflow:hidden }
+[data-play=drive] .drawing::before {
+  content:""; position:absolute; width:38%; height:260%; background:linear-gradient(90deg,#fff 4%,#504b75 4% 47%,transparent 47% 53%,#504b75 53% 96%,#fff 96%),
+    repeating-linear-gradient(0deg,#fff 0 12%,#504b75 12% 21%);
+  transform:rotate(33deg);
+}
+.picker img.carIcon { width:38%; height:66cqh; transform:rotate(33deg); filter:drop-shadow(0 2px 2px #24204799) }
+.picker .drawing .fruits { position:absolute; top:7%; font-size:31cqh; letter-spacing:-.24em; padding-right:.24em }
+.picker img.bagIcon { position:absolute; bottom:8%; height:45cqh }
+.picker img.rabbitIcon { height:60cqh; transform:translateX(-13%) rotate(-12deg) }
+.picker img.logIcon { position:absolute; width:25%; right:13%; height:29cqh; bottom:6% }
+.picker img.glowIcon { width:50%; transform:rotate(12deg); filter:drop-shadow(0 0 3cqh #fff8) }
+.picker [data-play=stars] .drawing::before,.picker [data-play=stars] .drawing::after { content:"✦"; color:#ffefa3; font-size:23cqh; transform:translateY(-30%) }
+.picker [data-play=stars] .drawing::after { transform:translateY(40%) }
+.abc { color:white; font-size:min(40cqw,53cqh); letter-spacing:-.04em; text-shadow:0 .05em #ae1d61; transform:rotate(-5deg) }
+.abc span { color:#ffea69 }
+[data-category=play]:not([data-play=pop]) .drawing i { font:normal min(49cqw,50cqh)/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif }
+[data-play=maze] .drawing i { font-size:min(32cqw,40cqh) !important }
+[data-play=maze] .drawing i:last-child { transform:rotate(12deg) translateY(10%) }
+
+@media (max-aspect-ratio:1/1), (max-width:760px) and (min-height:580px) {
+  [data-game=home] #scene .sun { display:none }
+  [data-game=home] .friend { width:min(26vw,17svh) }
+  .categories { gap:min(2vw,13px); margin-top:2svh }
+  .categories button { padding:0; flex-direction:column; gap:.2em; font-size:clamp(14px,4vw,23px); height:clamp(50px,8svh,80px); width:min(21vw,14svh); min-width:0 }
+  #home .intro p { font-size:clamp(16px,2.9svh,28px) }
+  #home h1 { width:min(43vw,26svh) }
+  #home { padding-top:1.7svh; padding-bottom:5svh }
+  #home .picker { margin-top:3svh; width:min(91vw,64svh); height:min(98vw,48svh); gap:2.3svh 3vw }
+  #home .caption { font-size:min(10cqw,15.5cqh) }
+}
+@media (orientation:landscape) and (max-height:580px) {
+  [data-game=home] header { top:max(2svh,env(safe-area-inset-top)) }
+  #offline { font-size:13px; padding:0 .7em }
+  #home h1 { width:33svh }
+  #home { padding:0 }
+  #home .intro { height:16svh }
+  .categories { gap:2vw; margin-top:3svh }
+  .categories button { min-width:0; padding:0 .85em; font-size:clamp(13px,2.8vw,19px) }
+  #home .picker {
+    width:min(92vw,191svh,calc(100vw - var(--side) * 2)); height:42svh;
+    margin-top:5svh; gap:2svh;
+    grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:1fr;
+  }
+  #home .caption { font-size:clamp(12px,9.9cqw,23px); gap:.15em }
+  #installHelp { padding:22px 16px }
+}

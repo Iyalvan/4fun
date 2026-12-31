@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4fun offline checks</title>
+<style>
+  body { font:17px/1.5 system-ui; color:#253664; max-width:48rem; margin:2em auto; padding:0 1em }
+  button { font:inherit; padding:.65em }
+  output { display:block; margin:1em 0; font-weight:bold }
+</style>
+<h1>Offline checks</h1>
+<p>Open <a href="../">4fun</a> first and wait for Ready offline. Return here to check the saved build. Requests for game files must come from the service worker cache.</p>
+<button>Check offline files</button>
+<output role="status"></output>
+<script>
+const button = document.querySelector('button');
+const output = document.querySelector('output');
+
+function inventory(worker) {
+  return new Promise((resolve,reject) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => reject(Error('Timed out.')),15000);
+    channel.port1.onmessage = e => {
+      clearTimeout(timer);
+      channel.port1.close();
+      resolve(e.data);
+    };
+    worker.postMessage('inventory',[channel.port2]);
+  });
+}
+
+async function check() {
+  button.disabled = true;
+  output.textContent = 'Checking cache…';
+  try {
+    const worker = navigator.serviceWorker?.controller;
+    if (!worker) throw Error('Visit the game menu first, then reload this page.');
+    const {files,build,ready} = await inventory(worker);
+    if (!ready) throw Error('Cache incomplete. Reopen the app online.');
+    const root = new URL('../',location.href);
+    const paths = [...files,'','index.html?test=1#drive'];
+    const responses = await Promise.all(paths.map(async path => {
+      const response = await fetch(new URL(path,root),{headers:{'X-4fun-offline-test':'1'},cache:'no-store'});
+      if (!response.ok || response.headers.get('X-4fun-Cached') !== build) throw Error('Cache miss for ' + path);
+      const data = await response.arrayBuffer();
+      if (!data.byteLength) throw Error('Empty file for ' + path);
+      return data;
+    }));
+    const html = new TextDecoder().decode(responses.at(-2));
+    const games = new DOMParser().parseFromString(html,'text/html').querySelectorAll('[data-play]');
+    if (games.length !== 16) throw Error('Incomplete game list');
+    output.textContent = 'Passed · ' + files.length + ' files from cache · ' + games.length + ' games · both launch URLs · build ' + build;
+  } catch (error) {
+    output.textContent = 'Check failed. ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+button.onclick = check;
+check();
+</script>
+</html>

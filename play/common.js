@@ -72,7 +72,11 @@ function speak(text) {
   if (!sounds || document.hidden || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
+  const voices = speechSynthesis.getVoices().filter(v => v.localService && /^en([-_]|$)/i.test(v.lang));
+  const voice = voices.find(v => v.default) || voices.find(v => v.lang === 'en-IN') || voices[0];
+  if (!voice) return;
+  utterance.voice = voice;
+  utterance.lang = voice.lang;
   utterance.rate = 0.85;
   utterance.pitch = 1.15;
   speechSynthesis.speak(utterance);

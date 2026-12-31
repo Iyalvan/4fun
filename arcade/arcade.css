@@ -1,0 +1,115 @@
+#arcadeView { padding:12px 0 20px }
+#arcadeLogo { max-height:11svh; object-fit:contain }
+#machine {
+  --trim:clamp(7px,1.3svh,15px);
+  margin-top:2.6svh; padding:var(--trim);
+  background:linear-gradient(145deg,#8062f1,#5336ba);
+  box-shadow:inset 0 4px #ffffff50,0 6px #402599,0 13px 20px #24427250;
+  border:3px solid #ffffff8c; border-radius:clamp(23px,4svh,44px);
+}
+#screen {
+  position:relative; overflow:hidden; isolation:isolate;
+  width:min(55svh,650px,86vw); height:min(52svh,630px);
+  border-radius:clamp(16px,2.8svh,30px); border:4px solid #39267f;
+  background:#515674; touch-action:none; cursor:pointer;
+  container-type:size;
+}
+#screen img { -webkit-user-drag:none; width:100%; height:100%; object-fit:contain; display:block; pointer-events:none }
+.scenery { position:absolute; inset:0; overflow:hidden; pointer-events:none }
+[data-game=drive] .scenery::before,[data-game=drive] .scenery::after {
+  content:""; position:absolute; top:0; bottom:0; width:13%; background:url(grass.svg) 0 var(--scroll)/100% auto repeat-y;
+}
+[data-game=drive] .scenery::before { left:0 }
+[data-game=drive] .scenery::after { right:0; transform:scaleX(-1) }
+[data-game=drive] .scenery i { position:absolute; height:100%; width:2.8%; top:0;
+ background:repeating-linear-gradient(#fffcf5 0 6cqh,#ec5765 6cqh 12cqh) 0 var(--scroll)/100% 12cqh }
+[data-game=drive] .scenery i:first-child { left:12% }
+[data-game=drive] .scenery i:nth-child(2) { right:12% }
+[data-game=drive] .scenery i:last-child { display:none }
+[data-game=drive] .divider {
+  position:absolute; inset:0 36.6%;
+  background:repeating-linear-gradient(#fff 0 8cqh,transparent 8cqh 15cqh) 0 var(--scroll)/5.5% 15cqh repeat-y,
+             repeating-linear-gradient(#fff 0 8cqh,transparent 8cqh 15cqh) 100% var(--scroll)/5.5% 15cqh repeat-y;
+}
+#incoming,#hero { position:absolute; width:19%; height:21%; transform:translate(-50%,-50%); pointer-events:none; filter:drop-shadow(0 3px 0 #2a275b42) }
+#hero { top:82%; transition:left .1s ease-out }
+[data-game=drive] #incoming img { transform:rotate(180deg) }
+#bonus {
+  position:absolute; left:50%; top:38%; transform:translate(-50%,-50%);
+  pointer-events:none; font-size:18cqmin; color:#ffdb30; text-shadow:0 4px #f79220;
+  -webkit-text-stroke:2px #fff; opacity:0;
+}
+#screen[data-feedback=yes] #bonus { opacity:1; animation:pop .35s ease-out }
+#screen[data-feedback=again] #bonus { opacity:1; color:white; text-shadow:0 4px #493859; font-weight:700 }
+#screen[data-feedback=again] #hero { opacity:.7 }
+#screen[data-state=paused]::after {
+  content:'Ⅱ'; color:white; font:700 18cqmin/1 Fredoka,sans-serif;
+  position:absolute; display:grid; place-items:center; inset:0; background:#37266393;
+}
+#arcadePad { display:flex; gap:2svh; align-items:center; justify-content:center; padding:1.6svh .6svh .6svh; height:clamp(65px,10svh,116px) }
+#arcadePad button {
+  height:100%; min-height:44px; border-radius:90px;
+  background:linear-gradient(#fff,#e9f2ff); color:#513bb4;
+  flex:1; font-size:clamp(22px,3.6svh,38px);
+  box-shadow:0 4px #bbbff5,0 7px 6px #2c178b70;
+}
+#arcadePad #run {
+  background:linear-gradient(#ffe867,#ffbd1a); color:#804316;
+  box-shadow:0 4px #f29315,0 7px 6px #2c178b70;
+  flex:none; aspect-ratio:1;
+}
+#arcadePad[data-running=true] #run { background:#d6ceff; color:#4630a4; box-shadow:0 4px #ac9dfa }
+#arcadePad #arcadeReset { flex:none; aspect-ratio:1 }
+.playIcon { border-left:.8em solid; border-top:.48em solid transparent; border-bottom:.48em solid transparent; margin-left:.12em }
+.pauseIcon { width:.63em; height:.83em; border-inline:.22em solid }
+[data-game=hop] #screen,[data-game=catch] #screen { background:linear-gradient(#69d2ff,#dcfbff 72%,#b0eb65 72%,#64cc62) }
+:is([data-game=hop],[data-game=catch]) .scenery { background:url(../memory/cloud.svg) 6% 14%/34% auto no-repeat,url(../memory/cloud.svg) 105% 31%/32% auto no-repeat }
+:is([data-game=hop],[data-game=catch]) .scenery::before {
+  content:""; position:absolute; bottom:15%; left:-24%; height:30%; width:150%; border-radius:50%;
+  background:linear-gradient(25deg,#7adc79,#b3ed5b);
+}
+[data-game=hop] #screen { width:min(76svh,84vw,860px) }
+[data-game=hop] .divider {
+  position:absolute; bottom:0; width:100%; height:16%; border-top:2.5cqh solid #a3ec4d;
+  background:radial-gradient(ellipse 7% 11% at 15% 40%,#baf575 95%,transparent 100%),#49ba6d;
+  background-size:18cqw 10cqh; background-position:calc(-1 * var(--scroll)) 0;
+}
+[data-game=hop] #hero { left:22%; height:24%; width:22% }
+[data-game=hop] #incoming { top:78%; width:14%; height:14% }
+[data-game=catch] #hero { width:25%; height:20%; top:84% }
+[data-game=catch] #incoming { font:normal 14cqmin/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; display:grid; place-items:center }
+[data-game=catch] .divider { position:absolute; inset:0 37%; border-inline:3px dashed #ffffff85 }
+[data-game=stars] #screen { background:radial-gradient(ellipse at 10% 25%,#7447be,transparent 58%),linear-gradient(#222667,#3252ad); cursor:default }
+[data-game=stars] .scenery { background:url(../memory/pattern.svg) center/46% auto }
+[data-game=stars] .scenery i { position:absolute; width:19%; aspect-ratio:1; top:7%; left:8%; border-radius:50%; background:linear-gradient(#ffad84,#de549d); transform:rotate(-29deg); opacity:.65 }
+[data-game=stars] .scenery i::before { content:""; position:absolute; inset:35% -24%; border-radius:50%; border:1.5cqmin solid #efa8cc; border-top-color:transparent }
+[data-game=stars] .scenery i:nth-child(2) { left:77%; top:61%; background:#9472ff; transform:rotate(30deg) }
+[data-game=stars] .scenery i:nth-child(3) { top:76%; left:29%; width:11%; background:#3dbef4 }
+#goldStar { position:absolute; width:max(64px,25cqmin); height:max(64px,25cqmin); translate:-50% -50%; background:none; filter:drop-shadow(0 0 9px #ffeb8c) }
+@media(prefers-reduced-motion:no-preference) {
+  #goldStar img { animation:twinkle 1s ease-in-out infinite alternate }
+  @keyframes twinkle { to { transform:rotate(12deg) scale(.85) } }
+}
+@media(max-aspect-ratio:1/1) {
+  #arcadeView { padding:1svh 0 2.5svh }
+  #screen { width:min(85vw,59svh); height:min(115vw,52svh) }
+  [data-game=hop] #screen { height:min(91vw,45svh) }
+  #arcadeTip { font-size:clamp(16px,2.8svh,26px) }
+  #arcadePad { gap:4vw }
+}
+@media(orientation:landscape) and (max-height:580px) {
+  #arcadeView { padding:0 }
+  #arcadeView .intro { height:16svh }
+  #arcadeView h1 { display:none }
+  #arcadeTip { display:block; font-size:min(3.2vw,5svh); margin:auto }
+  #machine { position:relative; margin:1svh auto 4svh; padding:5px; border-radius:19px }
+  #screen { width:min(48vw,91svh); height:69svh }
+  [data-game=hop] #screen { height:66svh; width:48vw }
+  #arcadePad { position:absolute; inset:0; padding:0; height:100%; pointer-events:none }
+  #arcadePad button { position:absolute; pointer-events:auto; height:min(19svh,13vw); width:min(22svh,15vw) }
+  #arcadePad #run,#arcadePad #arcadeReset { width:min(19svh,13vw) }
+  #left,#jump { right:calc(100% + 3vw); bottom:8% }
+  #right,#arcadeReset { left:calc(100% + 3vw); bottom:8% }
+  #arcadePad #run { left:calc(100% + 3vw); top:8% }
+  #arcadePad #jump { font-size:min(3.1vw,5svh) }
+}

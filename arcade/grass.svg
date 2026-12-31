@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 360" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <g id="tree"><ellipse cx="5" cy="10" rx="28" ry="27" fill="#31a259"/>
+ <circle r="28" fill="#138f55"/><circle cy="-6" r="25" fill="#35bf51"/><circle cx="-6" cy="-11" r="16" fill="#78dc46"/>
+ <path d="M-18-12q2-10 11-10" fill="none" stroke="#c0ef61" stroke-width="5"/></g>
+</defs>
+<rect width="80" height="360" fill="#8fd859"/>
+<path d="M0 0H80V87H0M0 180H80V267H0" fill="#a8e65e"/>
+<use href="#tree" x="37" y="54"/><use href="#tree" transform="translate(41 207) scale(.84)"/>
+<g fill="#fff"><circle cx="22" cy="138" r="8"/><circle cx="49" cy="310" r="7"/><circle cx="25" cy="289" r="6"/></g>
+<g fill="#ffb32c"><circle cx="22" cy="138" r="4"/><circle cx="49" cy="310" r="4"/><circle cx="25" cy="289" r="3"/></g>
+<path d="M47 135l7 8 7-11M21 245l7 8 5-10" stroke="#69c63a" stroke-width="5" fill="none"/>
+</svg>

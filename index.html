@@ -4,19 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#87dcff">
-  <meta name="description" content="Choose from eight tap-to-play games about patterns, colours, shapes, counting, animals and more.">
+  <meta name="description" content="Choose from 16 games for kids. Drive a little car, spot patterns, draw and explore, even offline.">
   <title>4fun · Choose a game</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="4fun">
   <link rel="icon" href="memory/star.svg">
   <link rel="preload" href="assets/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="memory/game.css?v=2">
   <link rel="stylesheet" href="play/games.css?v=3">
   <link rel="stylesheet" href="discover/play.css?v=5">
-  <script src="play/common.js?v=2" defer></script>
+  <link rel="stylesheet" href="play/hub.css?v=6">
+  <link rel="stylesheet" href="arcade/arcade.css?v=6">
+  <link rel="stylesheet" href="playroom/room.css?v=6">
+  <script src="play/common.js?v=6" defer></script>
   <script src="memory/game.js?v=2" defer></script>
   <script src="play/games.js?v=3" defer></script>
   <script src="discover/shapes.js?v=5" defer></script>
   <script src="discover/play.js?v=5" defer></script>
-  <script src="play/menu.js?v=5" defer></script>
+  <script src="arcade/arcade.js?v=6" defer></script>
+  <script src="playroom/room.js?v=6" defer></script>
+  <script src="play/menu.js?v=6" defer></script>
+  <script src="play/offline.js?v=6" defer></script>
 </head>
 <body data-game="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -63,6 +74,7 @@
     <img src="memory/fox.svg" class="friend fox" alt="">
   </div>
   <header>
+    <button id="offline" data-state="pending" aria-haspopup="dialog"><span id="offlineLabel" role="status">Saving games…</span></button>
     <div class="progress" hidden>
       <button id="homeButton" aria-label="All games" title="All games" class="circle">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 14 14 3q2-2 4 0l12 11q3 4-2 4h-1v8q0 3-3 3h-5V19h-6v10H8q-3 0-3-3v-8H4q-5 0-2-4"/></svg>
@@ -80,39 +92,100 @@
       <h1><img src="play/home.svg?v=2" alt="4fun"></h1>
       <p>Choose a game!</p>
     </div>
+    <nav class="categories" aria-label="Game categories">
+      <button data-group="arcade" aria-pressed="true"><span aria-hidden="true">🕹️</span>Arcade</button>
+      <button data-group="puzzles" aria-pressed="false"><span aria-hidden="true">🧩</span>Puzzles</button>
+      <button data-group="learn" aria-pressed="false"><span aria-hidden="true">📚</span>Learn</button>
+      <button data-group="play" aria-pressed="false"><span aria-hidden="true">🎨</span>Play</button>
+    </nav>
     <div class="picker">
-      <button data-play="memory">
+      <button data-category="arcade" data-play="drive">
+        <span class="drawing" aria-hidden="true"><img class="carIcon" src="arcade/blue.svg" alt=""></span>
+        <span class="caption">Little Driver</span>
+      </button>
+      <button data-category="arcade" data-play="catch">
+        <span class="drawing" aria-hidden="true"><i class="fruits">🍎🍐</i><img class="bagIcon" src="arcade/basket.svg" alt=""></span>
+        <span class="caption">Fruit Catch</span>
+      </button>
+      <button data-category="arcade" data-play="hop">
+        <span class="drawing" aria-hidden="true"><img class="rabbitIcon" src="arcade/bunny.svg" alt=""><img class="logIcon" src="arcade/log.svg" alt=""></span>
+        <span class="caption">Bunny Hop</span>
+      </button>
+      <button data-category="arcade" data-play="stars">
+        <span class="drawing" aria-hidden="true"><img class="glowIcon" src="memory/star.svg" alt=""></span>
+        <span class="caption">Star Tap</span>
+      </button>
+      <button hidden data-category="puzzles" data-play="memory">
         <span class="drawing" aria-hidden="true"><i>?</i><i>🦁</i></span>
         <span class="caption">Memory Fun</span>
       </button>
-      <button data-play="count">
-        <span class="drawing" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
-        <span class="caption">Count Along</span>
-      </button>
-      <button data-play="odd">
+      <button hidden data-category="puzzles" data-play="odd">
         <span class="drawing" aria-hidden="true"><i>🐱</i><i>🐸</i><i>🐱</i></span>
         <span class="caption">Odd One Out</span>
       </button>
-      <button data-play="pop">
-        <span class="drawing" aria-hidden="true"><i class="orb"></i><i class="orb"></i><i class="orb"></i></span>
-        <span class="caption">Bubble Pop</span>
-      </button>
-      <button data-play="shapes">
-        <span class="drawing" aria-hidden="true"><img src="discover/rocket.svg" alt=""></span>
-        <span class="caption">Shape Builder</span>
-      </button>
-      <button data-play="patterns">
-        <span class="drawing" aria-hidden="true"><img src="discover/train.svg" alt=""></span>
-        <span class="caption">Pattern Train</span>
-      </button>
-      <button data-play="puzzle">
+      <button hidden data-category="puzzles" data-play="puzzle">
         <span class="drawing" aria-hidden="true"><span class="miniPuzzle"><i></i><i></i><i></i><i></i></span></span>
         <span class="caption">Picture Puzzle</span>
       </button>
-      <button data-play="colours">
+      <button hidden data-category="puzzles" data-play="patterns">
+        <span class="drawing" aria-hidden="true"><img src="discover/train.svg" alt=""></span>
+        <span class="caption">Pattern Train</span>
+      </button>
+      <button hidden data-category="learn" data-play="letters">
+        <span class="drawing" aria-hidden="true"><b class="abc">A<span>b</span>c</b></span>
+        <span class="caption">Letter Hunt</span>
+      </button>
+      <button hidden data-category="learn" data-play="count">
+        <span class="drawing" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
+        <span class="caption">Count Along</span>
+      </button>
+      <button hidden data-category="learn" data-play="shapes">
+        <span class="drawing" aria-hidden="true"><img src="discover/rocket.svg" alt=""></span>
+        <span class="caption">Shape Builder</span>
+      </button>
+      <button hidden data-category="learn" data-play="colours">
         <span class="drawing" aria-hidden="true"><img src="discover/paint.svg" alt=""></span>
         <span class="caption">Colour Garden</span>
       </button>
+      <button hidden data-category="play" data-play="maze">
+        <span class="drawing" aria-hidden="true"><i>🐝</i><i>🌻</i></span>
+        <span class="caption">Honey Trail</span>
+      </button>
+      <button hidden data-category="play" data-play="draw">
+        <span class="drawing" aria-hidden="true"><i>🎨</i></span>
+        <span class="caption">Doodle Pad</span>
+      </button>
+      <button hidden data-category="play" data-play="faces">
+        <span class="drawing" aria-hidden="true"><i>🤪</i></span>
+        <span class="caption">Funny Faces</span>
+      </button>
+      <button hidden data-category="play" data-play="pop">
+        <span class="drawing" aria-hidden="true"><i class="orb"></i><i class="orb"></i><i class="orb"></i></span>
+        <span class="caption">Bubble Pop</span>
+      </button>
+    </div>
+  </main>
+  <main id="arcadeView" hidden>
+    <div class="intro">
+      <h1><img id="arcadeLogo" alt=""></h1>
+      <p id="arcadeTip"></p>
+    </div>
+    <div id="machine">
+      <div id="screen" role="group" data-state="ready">
+        <div class="scenery" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="divider" aria-hidden="true"></div>
+        <div id="incoming" aria-hidden="true"></div>
+        <div id="hero" aria-hidden="true"></div>
+        <button id="goldStar" aria-label="Gold star" hidden><img src="memory/star.svg" alt=""></button>
+        <span id="bonus" aria-hidden="true"></span>
+      </div>
+      <div id="arcadePad">
+        <button id="left" aria-label="Move left">◀</button>
+        <button id="jump" hidden aria-label="Jump">↑ Jump</button>
+        <button id="run" aria-label="Start"><span class="playIcon"></span></button>
+        <button id="right" aria-label="Move right">▶</button>
+        <button id="arcadeReset" hidden aria-label="Restart"><svg aria-hidden="true"><use href="#again"/></svg></button>
+      </div>
     </div>
   </main>
   <main id="memoryView" hidden>
@@ -144,6 +217,14 @@
     </div>
   </main>
   <div id="status" class="sr" role="status"></div>
+  <dialog id="installHelp" aria-labelledby="saveTitle">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2 id="saveTitle">Play offline</h2>
+    <p id="offlineDetails">Keep the app open while it saves.</p>
+    <p>On iPhone, open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p>
+    <p>Open the new icon once online. Wait for “Ready offline” before disconnecting.</p>
+    <button id="retrySave" hidden>Try again</button>
+  </dialog>
   <dialog id="sizes" aria-labelledby="sizeTitle">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
     <h2 id="sizeTitle">How many pairs?</h2>
