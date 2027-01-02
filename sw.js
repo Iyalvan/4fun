@@ -1,6 +1,19 @@
 // Generated list. Run node tools/release.mjs after editing.
-const BUILD = 'fad5cfde5082a63b';
+const BUILD = '49d80ae0be318b73';
 const FILES = [
+  "activities/count.js",
+  "activities/frog.js",
+  "activities/letters.js",
+  "activities/numbers.css",
+  "activities/numbers.js",
+  "activities/odd.js",
+  "activities/pop.js",
+  "activities/rounds.css",
+  "activities/shop.js",
+  "activities/stars.js",
+  "activities/twins.js",
+  "activities/vocabulary.js",
+  "activities/words.js",
   "arcade/arcade.css",
   "arcade/arcade.js",
   "arcade/basket.svg",
@@ -45,6 +58,7 @@ const FILES = [
   "play/draw.svg",
   "play/drive.svg",
   "play/faces.svg",
+  "play/frog.svg",
   "play/games.css",
   "play/games.js",
   "play/home.svg",
@@ -59,7 +73,10 @@ const FILES = [
   "play/pop.svg",
   "play/puzzle.svg",
   "play/shapes.svg",
+  "play/shop.svg",
   "play/stars.svg",
+  "play/twins.svg",
+  "play/words.svg",
   "playroom/room.css",
   "playroom/room.js",
   "playroom/xylophone.svg"

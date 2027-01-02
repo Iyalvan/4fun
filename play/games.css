@@ -92,12 +92,12 @@
 #activity .controls button { color:#4d42a5 }
 #listen { background:#ffe268; box-shadow:0 5px #f39b2c,0 8px 12px #27713026 }
 #activity #listen { color:#783f12 }
-.animalTile,.answer,.things {
+.animalTile,.answer {
   border:clamp(4px,.7 * var(--u),8px) solid #fff;
   border-radius:calc(3 * var(--u));
   box-shadow:0 5px #b5cef1,0 9px 12px -3px #31598a4a;
 }
-.animalTile,.thing,.bubble,[data-play=odd] i,[data-play=memory] i:last-child {
+.animalTile,[data-play=odd] i,[data-play=memory] i:last-child {
   font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
 }
 .animalTile { background:#fffdf3; font-size:calc(13 * var(--u)) }
@@ -105,34 +105,9 @@
 @keyframes shake { 33% { transform:rotate(4deg) } 66% { transform:rotate(-4deg) } }
 .hint:not(.correct) { outline:5px solid #ffb41d; outline-offset:2px }
 #field .correct { background:#e2ffae; border-color:#52cd76; animation:pop .42s ease-out; color:#176637 }
-[data-game=count] #field { grid-template-columns:1fr; grid-template-rows:62% 32%; align-content:space-between }
-.things,.answers { display:flex; align-items:center; justify-content:center }
-.things { background:#fffdf3; flex-wrap:wrap; align-content:center; container-type:size; padding:1% }
-.thing { height:48%; width:31%; font-size:min(20cqw,39cqh); background:transparent; position:relative; line-height:1 }
-.thing[data-step]::after {
-  content:attr(data-step); position:absolute; right:4%; bottom:0;
-  color:#fff; background:#7042cc; border:.1em solid white; border-radius:50%;
-  font:600 min(7cqw,14cqh)/1.5 Fredoka,sans-serif;
-  width:1.5em; animation:pop .22s;
-}
-.answers { gap:var(--gap); container-type:size }
 .answer { height:100%; width:31%; font-size:min(20cqw,64cqh); color:white; background:#8150ef; font-weight:650; text-shadow:0 .04em #49358542 }
 .answer:nth-child(2) { background:#168ce0 }
 .answer:last-child { background:#fa7455 }
-[data-game=pop] #field { width:calc(56 * var(--u)); height:calc(53 * var(--u)); grid-template-rows:repeat(3,1fr) }
-.bubble { background:transparent; font-size:calc(14 * var(--u)); line-height:1; min-height:0; container-type:size }
-.bubble .orb { width:96cqmin; display:block }
-.bubble:nth-child(2n) .orb { --shade:#fe5f79; --shine:#ffdcc1 }
-.bubble:nth-child(3n) .orb { --shade:#8955ff; --shine:#f2c1ff }
-.bubble:nth-child(4n) .orb { --shade:#04bd98; --shine:#d7ff9c }
-.bubble:nth-child(5n) .orb { --shade:#ff8d38; --shine:#fff972 }
-.bubble.popped { animation:pop .36s ease; cursor:default }
-@media (prefers-reduced-motion:no-preference) {
-  .bubble .orb { animation:bob 2.7s ease-in-out infinite alternate }
-  .bubble:nth-child(even) .orb { animation-delay:-1.8s }
-  .bubble:nth-child(3n) .orb { animation-delay:-.85s }
-  @keyframes bob { from { transform:translateY(-3%) } to { transform:translateY(3%) } }
-}
 @media(max-aspect-ratio:1/1), (max-width:760px) and (min-height:580px) {
   .unit { display:none }
   .progress { gap:2.5vw }
@@ -149,13 +124,7 @@
     gap:calc(2.5 * var(--u));
   }
   .animalTile { font-size:min(20vw,11svh) }
-  [data-game=count] #field { width:min(92vw,60svh); height:min(96vw,49svh) }
-  [data-game=pop] #field { grid-template-columns:repeat(3,1fr); width:min(92vw,54svh); height:min(99vw,55svh) }
-  .bubble { font-size:min(22vw,13svh) }
   #activityTitle { max-height:14svh }
-  .things { padding:0 }
-  .thing { font-size:min(23cqw,38cqh) }
-  .thing[data-step]::after { font-size:min(8cqw,15cqh) }
 }
 @media(max-width:360px) {
   .score { font-size:14px }
@@ -171,10 +140,8 @@
   #activity .intro { height:14svh }
   #activity h1 { display:none }
   #activity .intro p { display:block; font-size:clamp(15px,3.1vw,22px) }
-  #field,[data-game=count] #field { width:min(74vw,110svh); height:56svh; gap:3svh }
-  [data-game=pop] #field { width:78svh; height:56svh; gap:1.4svh }
+  #field { width:min(74vw,110svh); height:56svh; gap:3svh }
   .animalTile { font-size:18svh }
-  .bubble { font-size:16svh }
   .progress { gap:7px }
   .score { font-size:15px }
   #win { padding:18px 10px }
@@ -182,8 +149,5 @@
   #look:not([hidden]) + #allGames { margin-top:6px }
 }
 @media(max-height:670px) and (orientation:portrait) {
-  #field,[data-game=pop] #field { height:49svh }
-}
-@media(prefers-reduced-motion:reduce) {
-  .correct,.hint,.bubble.popped,.thing[data-step]::after,.retry { animation:none !important }
+  #field { height:49svh }
 }

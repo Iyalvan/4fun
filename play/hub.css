@@ -65,8 +65,8 @@
 @media (max-aspect-ratio:1/1), (max-width:760px) and (min-height:580px) {
   [data-game=home] #scene .sun { display:none }
   [data-game=home] .friend { width:min(26vw,17svh) }
-  .categories { gap:min(2vw,13px); margin-top:2svh }
-  .categories button { padding:0; flex-direction:column; gap:.2em; font-size:clamp(14px,4vw,23px); height:clamp(50px,8svh,80px); width:min(21vw,14svh); min-width:0 }
+  .categories { gap:min(1vw,13px); margin-top:2svh }
+  .categories button { padding:0; flex-direction:column; gap:.2em; font-size:clamp(12px,3.65vw,23px); height:clamp(50px,8svh,80px); width:min(17.5vw,14svh); min-width:0 }
   #home .intro p { font-size:clamp(16px,2.9svh,28px) }
   #home h1 { width:min(43vw,26svh) }
   #home { padding-top:1.7svh; padding-bottom:5svh }
@@ -79,8 +79,8 @@
   #home h1 { width:33svh }
   #home { padding:0 }
   #home .intro { height:16svh }
-  .categories { gap:2vw; margin-top:3svh }
-  .categories button { min-width:0; padding:0 .85em; font-size:clamp(13px,2.8vw,19px) }
+  .categories { gap:1.5vw; margin-top:3svh }
+  .categories button { min-width:0; padding:0 .65em; font-size:clamp(13px,2.52vw,19px) }
   #home .picker {
     width:min(92vw,191svh,calc(100vw - var(--side) * 2)); height:42svh;
     margin-top:5svh; gap:2svh;
@@ -88,4 +88,17 @@
   }
   #home .caption { font-size:clamp(12px,9.9cqw,23px); gap:.15em }
   #installHelp { padding:22px 16px }
+}
+[data-play=twins] { --light:#a398ff; --dark:#6154db; --label:#5838b9 }
+[data-play=shop] { --light:#ffe772; --dark:#ff9239; --label:#a6450e }
+[data-play=words] { --light:#ffb8c1; --dark:#f45a8f; --label:#c02962 }
+[data-play=frog] { --light:#74f4e1; --dark:#0ea6a5; --label:#016d72 }
+[data-category=explore] .drawing i { font:normal min(35cqw,45cqh)/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif }
+[data-category=explore] i:nth-child(2) { transform:rotate(12deg) }
+[data-play=twins] i { background:white; border-radius:18%; padding:.12em }
+[data-play=shop] .drawing i:first-child { font-size:min(43cqw,53cqh) }
+[data-play=shop] .drawing i:last-child { margin-left:-12% }
+[data-category=explore] .drawing b {
+  background:white; color:var(--label); font:700 min(16cqw,27cqh)/1.5 Fredoka,sans-serif;
+  padding:0 .25em; border-radius:.3em; transform:rotate(8deg); box-shadow:0 .14em #543b8144;
 }

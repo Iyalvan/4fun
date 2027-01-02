@@ -3,18 +3,18 @@
 // Motion is in fractions of the play area. A resized screen keeps its game state.
 const arcade = (() => {
   const modes = {
-    drive: ['Dodge the cars!', 'Move the blue car left or right to dodge the traffic!', 8, 'You drove past eight cars!'],
-    catch: ['Catch the fruit!', 'Move the basket under the fruit!', 6, 'You filled the fruit basket!'],
-    hop: ['Jump over the logs!', 'When you see the arrow, tap to jump over the log!', 5, 'You hopped over all five logs!'],
-    stars: ['Tap the gold star!', 'Find and tap each gold star!', 9, 'Nine stars! You lit up the sky!']
+    drive: ['Dodge the cars!', 'Move the blue car left or right to dodge the traffic!', 'cars passed'],
+    catch: ['Catch the fruit!', 'Move the basket under the fruit!', 'fruits caught'],
+    hop: ['Jump over the logs!', 'When you see the arrow, tap to jump over the log!', 'logs jumped']
   };
+  const fruit = ['🍎','🍓','🍊','🍐','🍌','🍇','🍉','🥝','🍒','🥭','🍍','🍑'];
+  const finish = $('finishRun');
   const area = $('screen');
   const toggle = $('run');
-  const star = $('goldStar');
   const spacing = () => game === 'catch' ? .313 : .245;
   const center = i => .5 + (i-1)*spacing();
   let game, frame, last, state, score, lane, target, time, distance, jumping, freeze, streak, stumble;
-  let drag, held, lastStar, helpJump, object;
+  let drag, held, helpJump, object;
   let heroX, turnStart, turnProgress, turnLength, lean;
 
   function text(line) {
@@ -22,7 +22,8 @@ const arcade = (() => {
   }
 
   function update() {
-    $('count').textContent = score + ' / ' + modes[game][2];
+    $('count').textContent = score;
+    area.dataset.scene = Math.floor(score/10) % 3;
   }
 
   function showState(next) {
@@ -34,6 +35,7 @@ const arcade = (() => {
     $('arcadePad').dataset.running = moving;
     toggle.disabled = next === 'finished';
     if (!moving) release();
+    finish.hidden = next !== 'paused';
   }
 
   function setLane(value) {
@@ -57,7 +59,7 @@ const arcade = (() => {
   }
 
   function render() {
-    if (!game || game === 'stars') return;
+    if (!game) return;
     const hop = game === 'hop';
     paintArcade.draw({
       game, heroX, lean, object, phase:jumping,
@@ -78,7 +80,7 @@ const arcade = (() => {
       object = Math.random() > .5 ? 'red' : 'yellow';
     } else if (game === 'catch') {
       target = first ? 1 : (target + 1 + Math.floor(Math.random()*2)) % 3;
-      object = ['🍎','🍓','🍊','🍐','🍌','🍇'][score];
+      object = fruit[score % fruit.length];
     } else {
       object = 'log';
       cue(first);
@@ -99,12 +101,10 @@ const arcade = (() => {
       update();
       tone(784, .2);
       $('bonus').textContent = '★';
-      if (score === modes[game][2]) {
-        showState('finished');
-        object = null;
-        text('Great job!');
-        celebrate(modes[game][3]);
-        return;
+      stumble = Math.max(0,stumble-.15);
+      if (score%10===0) {
+        text(score+' stars!');
+        speak(score+' stars! Well done!');
       }
     } else {
       if (game === 'hop') helpJump = true;
@@ -113,7 +113,7 @@ const arcade = (() => {
       $('bonus').textContent = game === 'hop' ? '↑' : game === 'catch' ? (target < lane ? '←' : '→') : lane === 2 ? '←' : '→';
       text(game === 'catch' ? 'Under the fruit!' : game === 'hop' ? 'Tap when you see ↑' : 'Try the next lane!');
     }
-    freeze = success ? .38 : .9;
+    freeze = success ? (score%10===0 ? 1.25 : .38) : .9;
     area.dataset.feedback = success ? 'yes' : 'again';
     if (success || game === 'drive') object = null;
   }
@@ -172,7 +172,7 @@ const arcade = (() => {
     last = null;
     showState('playing');
     text(modes[game][0]);
-    if (game !== 'stars') frame = requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
   }
 
   function pause() {
@@ -198,30 +198,18 @@ const arcade = (() => {
       jumping = .018;
       render();
       tone(640,.12);
-    } else if (game !== 'stars') {
+    } else {
       setLane(absolute ? offset : lane + offset);
     }
   }
 
-  function placeStar() {
-    const cell = lastStar === undefined ? 4 : (lastStar + 1 + Math.floor(Math.random()*8)) % 9;
-    lastStar = cell;
-    star.style.left = 20 + (cell%3)*30 + '%';
-    star.style.top = 20 + Math.floor(cell/3)*30 + '%';
-  }
-  star.onclick = () => {
-    if (game !== 'stars' || state === 'finished') return;
-    play();
-    score++;
-    update();
-    tone(784,.22);
-    if (score === modes.stars[2]) {
-      showState('finished');
-      celebrate(modes.stars[3]);
-    } else placeStar();
+  finish.onclick = () => {
+    if (!game || state !== 'paused') return;
+    showState('finished');
+    celebrate(score === 1 ? 'One star!' : score ? score+' '+modes[game][2]+'!' : 'Thanks for playing!');
   };
 
-// Pointer capture keeps a trackpad drag or finger swipe attached to the
+  // Pointer capture keeps a trackpad drag or finger swipe attached to the
   // board even if the pointer leaves its edges partway through a gesture.
   function capture(el, event) {
     try { el.setPointerCapture(event.pointerId); } catch { /* Pointer was released. */ }
@@ -260,7 +248,7 @@ const arcade = (() => {
   bind($('right'),1);
   bind($('jump'),0);
   toggle.onclick = () => state === 'playing' ? pause() : play();
-  $('arcadeReset').onclick = () => start(game);
+  $('arcadeReset').onclick = () => start(game,$('arcadeLogo').alt);
 
   function nearestLane(event) {
     const rect = area.getBoundingClientRect();
@@ -269,7 +257,7 @@ const arcade = (() => {
   }
 
   area.onpointerdown = event => {
-    if (!game || game === 'stars' || !event.isPrimary || event.button !== 0) return;
+    if (!game || event.target === finish || !event.isPrimary || event.button !== 0) return;
     release();
     if (game === 'hop') return move(0);
     capture(area,event);
@@ -332,14 +320,13 @@ const arcade = (() => {
     paintArcade.stop();
   }
 
-  function start(which) {
+  function start(which, title) {
     stop();
     game = which;
     score = distance = freeze = stumble = streak = 0;
     jumping = -1;
     helpJump = false;
     cue(false);
-    lastStar = undefined;
     area.dataset.feedback = '';
     area.style.setProperty('--scroll','0cqh');
     area.setAttribute('aria-label', modes[game][0]);
@@ -349,24 +336,20 @@ const arcade = (() => {
     $('left').hidden = $('right').hidden = !steer;
     $('jump').hidden = game !== 'hop';
     $('arcadeReset').hidden = steer;
-    star.hidden = game !== 'stars';
     $('keyHelp').textContent = steer ? '←  →  or  A  D   ·   Click or drag to move'
       : game === 'hop' ? 'Space, ↑ or click to jump' : '';
     $('arcadeLogo').src = 'play/' + game + '.svg';
-    $('arcadeLogo').alt = titles[game];
-    if (game === 'stars') placeStar();
-    else {
-      lane = 1;
-      heroX = turnStart = .5;
-      turnProgress = 1;
-      lean = 0;
-      paintArcade.start();
-      spawn(true);
-      render();
-    }
+    $('arcadeLogo').alt = title;
+    lane = 1;
+    heroX = turnStart = .5;
+    turnProgress = 1;
+    lean = 0;
+    paintArcade.start();
+    spawn(true);
+    render();
     text(modes[game][0]);
     speak(modes[game][1]);
   }
 
-  return {start,stop,has:name => Object.hasOwn(modes,name),instruction:() => modes[game][1]};
+  return {start,stop,instruction:() => modes[game][1]};
 })();

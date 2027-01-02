@@ -2,17 +2,13 @@
   display:flex; flex-direction:column; align-items:center; justify-content:space-between;
   width:min(76svh,84vw,880px); height:min(53svh,650px); gap:0; container-type:size;
 }
-.letterCard,.portrait,.paper,.maze {
+.portrait,.paper,.maze {
   display:flex; justify-content:center; align-items:center;
   border-radius:clamp(14px,4cqh,32px);
   box-shadow:0 5px #b5cef1,0 8px 14px #31598a45;
   background:white;
 }
-.letterCard { width:95%; height:63%; flex-direction:column; font-size:min(10cqw,13cqh); color:#4e4388; gap:.5cqh; line-height:1.14 }
-.wordArt { font:normal 33cqmin/1.05 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif }
-.wordArt img { display:block; height:32cqmin }
-.letterCard b { color:#ef424b }
-.letterChoices,.mazeKeys,.crayons,.faceParts { width:100%; display:flex; justify-content:center; gap:min(3cqw,3cqh); align-items:center }
+.mazeKeys,.crayons,.faceParts { width:100%; display:flex; justify-content:center; gap:min(3cqw,3cqh); align-items:center }
 .room button:not(.path) {
   background:#fff;
   border-radius:min(4cqw,4cqh);
@@ -20,15 +16,6 @@
   box-shadow:0 5px #b8cff2,0 8px 12px #235f8e38;
   min-height:44px; min-width:44px;
 }
-.room .alphabet:not(.path) {
-  font-size:min(17cqw,20cqh); font-weight:650;
-  height:min(29cqw,30cqh); width:min(29cqw,30cqh);
-  color:#fff; background:#7054e9; border:clamp(3px,1cqh,6px) solid #fff;
-}
-.room .alphabet:not(.path):nth-child(2) { background:#1687de }
-.room .alphabet:not(.path):last-child { background:#f36946 }
-.room .alphabet.correct:not(.path) { color:#225711!important; background:#c4ff9d!important }
-
 .maze {
   display:grid; grid-template:repeat(var(--n),1fr)/repeat(var(--n),1fr);
   width:min(76cqh,96cqw); aspect-ratio:1; background:#97e36d;
@@ -71,7 +58,6 @@
 
 @media(max-aspect-ratio:1/1), (max-width:760px) and (min-height:580px) {
   #field.room { width:min(92vw,62svh); height:min(108vw,50svh) }
-  .letterCard { width:100% }
   .crayons { justify-content:center; gap:1.25cqw }
   .mazeKeys .dir:not(.path) { height:18cqh }
 }
@@ -81,10 +67,6 @@
 }
 @media(orientation:landscape) and (max-height:580px) {
   #field.room { width:min(75vw,113svh); height:56svh; flex-direction:row }
-  .letterCard { width:60%; height:98% }
-  .letterChoices { width:37%; flex-wrap:wrap }
-  .letterChoices .alphabet:not(.path) { width:29cqh; height:29cqh; font-size:21cqh }
-  .wordArt { font-size:45cqh }
   .maze { width:max(184px,100cqh) }
   .mazeKeys { width:40%; display:grid; grid-template-columns:1fr 1fr; justify-items:center; gap:4cqh }
   .mazeKeys .dir:not(.path) { width:32cqh; height:31cqh; font-size:19cqh }

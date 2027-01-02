@@ -1,169 +1,95 @@
 'use strict';
 
-const activities = (() => {
-  const field = $('field');
-  const objects = [
-    ['🍎', 'apple'], ['🚗', 'car'], ['⭐', 'star'], ['🦋', 'butterfly', 'butterflies'],
-    ['🍓', 'strawberry', 'strawberries'], ['🎈', 'balloon'], ['🚀', 'rocket'], ['🐝', 'bee']
-  ];
-  const rounds = 5;
-  const bubbles = 9;
-  let game, done, busy, timer, items, amounts;
+// The menu manages one active controller. Controllers own their timers and
+// can share a screen without knowing which games came before or after them.
+const gameLibrary = new Map();
 
+function registerGames(ids, controller, options = {}) {
+  for (const id of ids) {
+    if (gameLibrary.has(id)) throw new Error('Duplicate game ' + id);
+    gameLibrary.set(id, { view:'activity', board:'', ...options, controller });
+  }
+}
+
+// For games with a fixed set of rounds. The factory owns session state and
+// returns a function that draws one round. Leaving cancels pending feedback.
+function roundGame(id, total, result, factory) {
+  const field = $('field');
+  let timer, locked, done, draw, prompt, generation = 0;
   function stop() {
     clearTimeout(timer);
+    generation++;
+    locked = true;
     field.replaceChildren();
   }
 
-  function button(label, text, style, handler) {
-    const el = document.createElement('button');
-    el.setAttribute('aria-label', label);
-    el.textContent = text;
+  function add(parent, style, text = '', tag = 'div') {
+    const el = document.createElement(tag);
     el.className = style;
-    el.onclick = () => { if (!busy) handler(el); };
+    el.textContent = text;
+    parent.append(el);
     return el;
   }
 
-  function progress() {
-    $('count').textContent = done + ' / ' + (game === 'pop' ? bubbles : rounds);
+  function button(parent, style, label, text, handle) {
+    const el = add(parent, style, text, 'button');
+    const owner = generation;
+    el.setAttribute('aria-label',label);
+    el.onclick = () => {
+      if (!locked && owner === generation && !el.disabled) handle(el);
+    };
+    return el;
   }
 
-  function ask(text) {
-    $('question').textContent = text;
-    speak(text);
+  function ask(caption, voice = caption) {
+    prompt = voice;
+    $('question').textContent = caption;
+    speak(voice);
   }
 
-  function tryAgain(el, hint) {
-    el.classList.add('retry');
-    el.setAttribute('aria-disabled', 'true');
-    el.onclick = null;
-    speak(hint);
-    $('status').textContent = hint;
+  function wait(ms, next) {
+    locked = true;
+    clearTimeout(timer);
+    timer = setTimeout(() => { locked = false; next(); }, ms);
   }
 
-  function success(el, praise) {
-    busy = true;
-    done++;
-    progress();
-    el.classList.add('correct');
-    ask(praise);
-    tone(784, .25);
-    timer = setTimeout(() => {
-      if (done === rounds) {
-        celebrate(game === 'count' ? 'You counted all five sets!' : 'You spotted all five animals!');
-      } else next();
-    }, 1350);
-  }
-
-  function oddOneOut() {
-    const [regular, special] = items.splice(0, 2);
-    const index = Math.floor(Math.random() * 6);
-    let misses = 0;
-    ask('Which one is different?');
-    for (let i = 0; i < 6; i++) {
-      const animal = i === index ? special : regular;
-      const tile = button(animal.name, animal.emoji, 'animalTile', el => {
-        if (i === index) return success(el, 'Yes! ' + special.name + '!');
-        misses++;
-        const hint = misses === 1 ? 'Look for a different animal.' : 'Find the ' + special.name + '!';
-        tryAgain(el, hint);
-        if (misses >= 2) field.children[index].classList.add('hint');
-      });
-      field.append(tile);
-    }
-  }
-
-  function countAlong() {
-    const [picture, word, plural = word + 's'] = items[done];
-    const answer = amounts[done];
-    let touched = 0;
-    const prompt = 'How many ' + plural + '?';
-    $('question').textContent = prompt;
-    speak(done === 0 ? prompt + ' Tap each ' + word + ' to count. Then tap the number.' : prompt);
-    const things = document.createElement('div');
-    things.className = 'things';
-    things.setAttribute('role', 'group');
-    things.setAttribute('aria-label', 'Tap each ' + word + ' to count.');
-    const numbers = document.createElement('div');
-    numbers.className = 'answers';
-    for (let i = 0; i < answer; i++) {
-      things.append(button(word, picture, 'thing', el => {
-        if (el.dataset.step) {
-          speak(NUM_WORDS[Number(el.dataset.step) - 1]);
-          return;
-        }
-        touched++;
-        el.dataset.step = String(touched);
-        el.setAttribute('aria-label', word + ' ' + touched);
-        tone(660, .11);
-        speak(NUM_WORDS[touched - 1]);
-        if (touched === answer) {
-          $('question').textContent = 'Find ' + answer + '!';
-          $('status').textContent = 'You counted ' + answer + '. Tap that number.';
-        }
-      }));
-    }
-    // Keep the number choices close enough to practise counting one by one.
-    const start = Math.min(3, Math.max(1, answer - 1));
-    for (let n = start; n < start + 3; n++) {
-      numbers.append(button(String(n), String(n), 'answer', el => {
-        if (n === answer) {
-          const label = answer === 1 ? word : plural;
-          return success(el, NUM_WORDS[answer - 1] + ' ' + label + '!');
-        }
-        tryAgain(el, touched === answer ? 'Find ' + answer : 'Tap each ' + word + ' to count!');
-        if (numbers.querySelectorAll('.retry').length === 2) {
-          numbers.children[answer - start].classList.add('hint');
-        }
-      }));
-    }
-    field.append(things, numbers);
-  }
-
-  function pop() {
-    ask('Pop the bubbles!');
-    for (const [index, animal] of items.slice(0, bubbles).entries()) {
-      const tile = button('Bubble ' + (index + 1), '', 'bubble', el => {
-        el.onclick = null;
-        el.setAttribute('aria-disabled', 'true');
-        el.setAttribute('aria-label', animal.name);
-        el.classList.add('popped');
-        el.textContent = animal.emoji;
-        done++;
-        progress();
-        tone(880, .11);
-        $('question').textContent = animal.name + '!';
-        speak(animal.name);
-        if (done === bubbles) {
-          busy = true;
-          timer = setTimeout(() => celebrate('You popped every bubble!'), 1300);
-        }
-      });
-      const orb = document.createElement('span');
-      orb.className = 'orb';
-      tile.append(orb);
-      field.append(tile);
-    }
+  function score() {
+    $('count').textContent = done + ' / ' + total;
   }
 
   function next() {
+    generation++;
     field.replaceChildren();
-    busy = false;
     $('status').textContent = '';
-    if (game === 'count') countAlong();
-    if (game === 'odd') oddOneOut();
-    if (game === 'pop') pop();
+    draw(done);
   }
 
-  function start(which) {
-    stop();
-    game = which;
+  function pass(caption, voice = caption, ms = 1050) {
+    if (locked) return;
+    done++;
+    score();
+    tone(784,.21);
+    ask(caption,voice);
+    wait(ms, () => {
+      if (done === total) {
+        locked = true;
+        celebrate(typeof result === 'function' ? result() : result);
+      } else next();
+    });
+  }
+
+  function restart() {
     done = 0;
-    items = shuffle(game === 'count' ? objects : ANIMALS);
-    amounts = [...shuffle([1, 2]), ...shuffle([3, 4, 5])];
-    progress();
+    locked = false;
+    score();
     next();
   }
 
-  return { start, stop };
-})();
+  function start() {
+    stop();
+    draw = factory({field,add,button,ask,wait,pass,restart});
+    restart();
+  }
+
+  registerGames([id], {start,stop,instruction:()=>prompt}, {board:'rounds'});
+}

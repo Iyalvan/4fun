@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 
 const files = ['index.html', 'manifest.webmanifest'];
-for (const folder of ['arcade','assets','discover','memory','play','playroom']) {
+for (const folder of ['activities','arcade','assets','discover','memory','play','playroom']) {
   for (const path of readdirSync(folder,{recursive:true})) {
     if (/\.(js|css|svg|ttf|png)$/.test(path)) files.push(folder + '/' + path.replaceAll('\\','/'));
   }

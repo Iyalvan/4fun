@@ -48,7 +48,7 @@ async function check() {
     }));
     const html = new TextDecoder().decode(responses.at(-2));
     const games = new DOMParser().parseFromString(html,'text/html').querySelectorAll('[data-play]');
-    if (games.length !== 16) throw Error('Incomplete game list');
+    if (!games.length || new Set([...games].map(b=>b.dataset.play)).size !== games.length || [...games].some(b=>!files.includes(b.dataset.play === "memory" ? "memory/title.svg" : "play/"+b.dataset.play+".svg"))) throw Error('Incomplete game list');
     output.textContent = 'Passed · ' + files.length + ' files from cache · ' + games.length + ' games · both launch URLs · build ' + build;
   } catch (error) {
     output.textContent = 'Check failed. ' + error.message;

@@ -1,0 +1,149 @@
+/* The short activities share a board with large targets, below the title. */
+#field.rounds {
+  --emoji:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+  --rim:clamp(3px,.65svh,7px) solid white;
+  --lift:0 5px #b6d2f1,0 9px 12px #23629a30;
+  --radius:clamp(16px,3svh,34px);
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  width:min(82vw,76svh,850px); height:min(53svh,610px); container-type:size;
+  gap:0;
+}
+#field.rounds button { min-width:44px; min-height:44px }
+[data-game=odd] #field.rounds { display:grid; align-items:stretch; gap:var(--gap) }
+.whiteBoard,.customer,.serving,.starMap,.twinCard,.countBoard,.pond {
+  background:white; border:var(--rim); border-radius:var(--radius); box-shadow:var(--lift);
+}
+.whiteBoard { width:100%; height:64%; display:flex; align-items:center; justify-content:center }
+.bubbleOrder,.letterButtons,.letterRow,.slots,.snacks,.order,.serving,.starTools {
+  display:flex; align-items:center; justify-content:center; gap:2.6cqmin; width:100%;
+}
+
+/* Match the animal strip, from left to right. */
+.bubbleOrder { height:24% }
+.animalClue {
+  background:white; border-radius:30%; height:92%; aspect-ratio:1; display:grid; place-items:center;
+  font:normal min(14cqw,16cqh)/1 var(--emoji); box-shadow:var(--lift);
+}
+.animalClue.wanted { outline:clamp(3px,.7svh,6px) solid #ffc01f }
+.animalClue.done { background:#a3e785; opacity:.7 }
+.bubbleOrder .then { color:#604cb6; font-size:min(6cqw,10cqh) }
+.bubbleBoard {
+  display:grid; width:100%; height:69%; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr);
+  gap:3cqmin; justify-items:center;
+}
+.bubble { width:100%; height:100%; container-type:size; background:none; border-radius:30%; color:#fff }
+.bubble .orb { display:grid; place-items:center; width:96cqmin; font-size:96cqmin }
+.bubble .inside { font:normal .55em/1 var(--emoji); filter:drop-shadow(0 2px 0 #36267f42) }
+.bubble:nth-child(2) .orb { --shade:#fe5f79; --shine:#ffdcc1 }
+.bubble:nth-child(3) .orb { --shade:#8955ff; --shine:#f8c4ff }
+.bubble:nth-child(4) .orb { --shade:#04bd98; --shine:#d7ff9c }
+.bubble:nth-child(5) .orb { --shade:#ff8d38; --shine:#fff972 }
+.bubble:nth-child(6) .orb { --shade:#ee4db3; --shine:#ffc4fb }
+.bubble.popped { font-size:13cqmin; text-shadow:0 3px #7cd4e3; animation:pop .35s ease }
+@media(prefers-reduced-motion:no-preference) {
+  .bubble .orb { animation:floatBubble 2.4s ease-in-out infinite alternate }
+  .bubble:nth-child(2n) .orb { animation-delay:-1.4s }
+  @keyframes floatBubble { from { transform:translateY(-3%) } to { transform:translateY(3%) } }
+}
+
+/* Look first, then remember where the stars were. */
+.starMap {
+  height:78%; width:min(100cqw,106cqh); padding:3cqmin;
+  background:url(../memory/pattern.svg) center/52%,radial-gradient(ellipse at 0 0,#823dd0,#2c3891 68%);
+  display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:2cqmin;
+}
+.skySpot { width:100%; height:100%; border-radius:22%; background:#ffffff21; border:2px solid #ffffff52; position:relative }
+.skySpot::before { content:''; width:8cqmin; aspect-ratio:1; border-radius:50%; background:#ffffff50 }
+.skySpot.lit { background:#fff4903b; border-color:#ffdd42 }
+.skySpot.lit::before {
+  background:url(../memory/star.svg) no-repeat center/contain;
+  height:92%; width:90%; filter:drop-shadow(0 0 6px #ffe46191); animation:pop .37s ease;
+}
+.skySpot.found { border-color:#abff88; background:#4cbd8777 }
+.skySpot.miss { animation:shake .38s ease; background:#f8acb173 }
+.starTools { height:17%; gap:6cqw }
+.starDots { color:#ffb011; -webkit-text-stroke:1px #c26a13; font-size:8cqmin }
+.watch { height:100%; padding:0 .8em; box-shadow:var(--lift); color:#532dba; font-size:clamp(16px,5cqmin,26px) }
+.watch:disabled { opacity:.68 }
+
+/* Letter recognition and guided spelling */
+.letterPrompt,.spelling { flex-direction:column; gap:3cqh; color:#443c85; font-weight:650 }
+.wordEmoji,.spellingPic { font:normal min(31cqw,31cqh)/1.08 var(--emoji) }
+.xylophone { height:30cqh }
+.wordLabel { font-size:min(10cqw,13cqh); line-height:1.15 }
+.wordLabel .initial { color:#e73861 }
+.capital { font-size:min(30cqw,41cqh); line-height:1.1; color:#5d39c4 }
+.letterRow span { width:27%; font-size:23cqmin; border-radius:4cqmin }
+.letterRow .blank { background:#fff0bb; color:#b86412 }
+.letterButtons { height:29% }
+.letterKey {
+  width:min(29cqw,30cqh); height:min(29cqw,29cqh); font-size:min(17cqw,21cqh); border:var(--rim);
+  border-radius:5cqmin; box-shadow:var(--lift); color:white; background:#7451e3; line-height:1;
+}
+.letterKey:nth-child(2) { background:#1589de }
+.letterKey:nth-child(3) { background:#f46444 }
+.letterKey:nth-child(4) { background:#189b76 }
+.letterKey .wordEmoji { font-size:min(17cqw,17cqh) }
+.letterKey .xylophone { width:74%; height:72%; object-fit:contain }
+.slots { gap:2cqmin }
+.slot { font-size:14cqmin; width:19%; line-height:1.28; background:#f0f3ff; border-radius:3cqmin; color:#9d9cc4 }
+.slot.here { color:#7025d4; background:#fff1ba; outline:3px solid #ffc229 }
+.slot.filled { background:#d3f6bc; color:#26642d }
+[data-game=words] .letterKey { width:min(22cqw,28cqh); height:min(22cqw,28cqh); font-size:14cqmin }
+.letterKey.used { opacity:.28 }
+
+/* Two independent picture cards with exactly one common animal. */
+[data-game=twins] #field { flex-direction:row }
+.twinCard { width:48%; height:96%; display:flex; align-content:center; align-items:center; justify-content:center; flex-wrap:wrap; gap:3cqmin; background:#fff4cc }
+.twinCard:last-child { background:#f1e6ff }
+.twin { background:white; border-radius:28%; width:min(41%,27cqh); height:26%; font:normal min(14cqw,17cqh)/1 var(--emoji); box-shadow:0 3px #654d9c25 }
+.twin.picked { outline:4px solid #7740d7; background:#ffe376 }
+
+/* Picture orders, a reversible plate and four snack choices */
+.customer { display:flex; align-items:center; justify-content:space-evenly; height:34%; width:100%; background:#fff1cb }
+.shopper { font:normal 21cqmin/1 var(--emoji) }
+.order { width:68%; height:75%; border-radius:5cqmin; background:white; position:relative; gap:1cqmin }
+.order::before { content:''; position:absolute; right:99%; border-right:4cqmin solid white; border-block:3cqmin solid transparent }
+.food { font:normal 12cqmin/1 var(--emoji); position:relative }
+.food.packed::after {
+  content:'✓'; display:grid; place-items:center; position:absolute; right:-.15em; bottom:-.3em;
+  color:white; border-radius:50%; background:#1d985b; width:1.38em; height:1.38em; font:700 .51em/1 system-ui;
+}
+.serving { width:100%; height:27%; background:#f0e6ff; gap:2cqmin }
+.dish,.serve { width:17%; height:78%; background:white; color:#a9a1d6; border-radius:29%; font:normal 11cqmin/1 var(--emoji) }
+.dish.extra { outline:3px dashed #e47749 }
+.serve { background:#2bb877; box-shadow:0 4px #128a54; color:white; font:700 9cqmin/1 system-ui }
+.serve:disabled { opacity:.4 }
+.snacks { height:25% }
+.snack { width:22%; height:100%; border:var(--rim); box-shadow:var(--lift); border-radius:25%; font:normal 14cqmin/1 var(--emoji) }
+@media (max-aspect-ratio:1/1), (max-width:760px) and (min-height:580px) {
+  #field.rounds { width:min(92vw,64svh); height:min(110vw,51svh) }
+  [data-game=twins] #field { flex-direction:column }
+  .twinCard { width:100%; height:47%; gap:2cqmin }
+  .twin { width:28%; height:44%; font-size:min(14cqw,14cqh) }
+}
+@media(orientation:landscape) and (max-height:580px) {
+  #field.rounds { width:min(77vw,127svh); height:56svh }
+  [data-game=letters] #field,[data-game=words] #field,[data-game=pop] #field,[data-game=stars] #field { flex-direction:row }
+  .whiteBoard { height:100%; width:56% }
+  .letterButtons { width:40%; height:100%; flex-wrap:wrap; align-content:center; gap:6cqh }
+  .letterKey,[data-game=words] .letterKey { height:33cqh; width:33cqh; font-size:23cqh }
+  .letterKey .wordEmoji { font-size:21cqh }
+  .wordEmoji,.spellingPic { font-size:42cqh }
+  .wordLabel { font-size:min(9cqw,18cqh) }
+  .slot { font-size:19cqh }
+  .bubbleOrder { flex-direction:column; width:23%; height:100%; gap:1cqh }
+  .animalClue { height:25%; font-size:18cqh }
+  .bubbleOrder .then { transform:rotate(90deg); font-size:8cqh }
+  .bubbleBoard { width:71%; height:100%; gap:5cqh }
+  .starMap { width:63%; height:100%; padding:3cqh }
+  .starTools { width:35%; flex-direction:column; height:68%; gap:5cqh }
+  .watch { height:31%; font-size:clamp(14px,8cqh,20px) }
+  .twin { height:27%; width:36%; font-size:20cqh }
+  .twinCard { height:100%; gap:4cqh }
+  .customer { height:32% }
+  .serving { height:31% }
+  .snacks { height:27% }
+  .food,.dish,.snack { font-size:17cqh }
+  .serve { font-size:15cqh }
+}

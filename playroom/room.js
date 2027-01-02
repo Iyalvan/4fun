@@ -2,19 +2,7 @@
 
 const room = (() => {
   const field = $('field');
-  const names = {
-    letters: 'Find the first letter!',
-    maze: 'Help the bee reach the flower!',
-    draw: 'Draw with your finger!',
-    faces: 'Make a funny face!'
-  };
-  const alphabet = [
-    '🍎 Apple','🚌 Bus','🐱 Cat','🐶 Dog','🐘 Elephant','🐸 Frog','🦒 Giraffe',
-    '🐴 Horse','🍦 Ice cream','🧃 Juice','🪁 Kite','🦁 Lion','🐒 Monkey',
-    '👃 Nose','🍊 Orange','🐧 Penguin','👸 Queen','🌈 Rainbow','☀️ Sun',
-    '🐯 Tiger','☂️ Umbrella','🚐 Van','🐋 Whale','🎵 Xylophone','🪀 Yo-yo','🦓 Zebra'
-  ];
-  let game, progress, words, voice, locked, timer, keyboard, clean;
+  let game, progress, voice, locked, timer, keyboard, clean;
 
   function element(parent,tag,style,html='') {
     const el = document.createElement(tag);
@@ -38,7 +26,7 @@ const room = (() => {
   }
 
   function count() {
-    $('count').textContent = progress + ' / ' + (game === 'letters' ? 5 : 3);
+    $('count').textContent = progress + ' / ' + 3;
   }
 
   function advance(rounds, drawNext, praise, result) {
@@ -53,32 +41,6 @@ const room = (() => {
       field.replaceChildren();
       drawNext();
     },1700);
-  }
-
-  function letters() {
-    const [picture,...parts] = words[progress].split(' ');
-    const word = parts.join(' ');
-    const answer = word[0];
-    const options = shuffle(alphabet.map(entry => entry.split(' ')[1][0]).filter(x => x !== answer)).slice(0,progress < 2 ? 1 : 2);
-    options.push(answer);
-    const art = answer === 'X' ? '<img alt="" src="playroom/xylophone.svg">' : picture;
-    element(field,'div','letterCard','<span class="wordArt">' + art + '</span><span><b>' + answer + '</b>' + word.slice(1) + '</span>');
-    ask(names.letters, word + '. Find the letter ' + answer + '!');
-    const tray = element(field,'div','letterChoices');
-    let right;
-    for (const letter of shuffle(options)) {
-      const choice = button(tray,'alphabet',letter,letter,el => {
-        if (letter === answer) {
-          el.classList.add('correct');
-          advance(5,letters,letter + ' for ' + word + '!', 'Five letters found!');
-        } else {
-          el.classList.add('retry');
-          right.classList.add('hint');
-          ask('Find ' + answer + '!', 'That is ' + letter + '. Try ' + answer + '.');
-        }
-      });
-      if (letter === answer) right = choice;
-    }
   }
 
   // Each row is a path or hedge. Adjacent squares and arrows work alike.
@@ -209,7 +171,7 @@ const room = (() => {
       lines.pop();
       redraw();
     });
-    ask(names.draw);
+    ask('Draw with your finger!');
   }
 
   function faces() {
@@ -261,9 +223,8 @@ const room = (() => {
     progress = 0;
     locked = false;
     count();
-    if (game === 'letters') words = shuffle(alphabet);
     if (game === 'maze') trails = [...shuffle(maps.slice(0,2)), ...shuffle(maps.slice(2))];
-    ({ letters, maze, draw, faces })[game]();
+    ({ maze, draw, faces })[game]();
   }
-  return {start,stop,has:name => Object.hasOwn(names,name),instruction:() => voice};
+  return {start,stop,instruction:() => voice};
 })();

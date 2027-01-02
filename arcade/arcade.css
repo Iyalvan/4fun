@@ -89,17 +89,19 @@
   background-size:18cqw 10cqh; background-position:calc(-1 * var(--scroll)) 0;
 }
 [data-game=catch] .divider { position:absolute; inset:0 34%; border-inline:3px dashed #ffffff85 }
-[data-game=stars] #screen { background:radial-gradient(ellipse at 10% 25%,#7447be,transparent 58%),linear-gradient(#222667,#3252ad); cursor:default }
-[data-game=stars] .scenery { background:url(../memory/pattern.svg) center/46% auto }
-[data-game=stars] .scenery i { position:absolute; width:19%; aspect-ratio:1; top:7%; left:8%; border-radius:50%; background:linear-gradient(#ffad84,#de549d); transform:rotate(-29deg); opacity:.65 }
-[data-game=stars] .scenery i::before { content:""; position:absolute; inset:35% -24%; border-radius:50%; border:1.5cqmin solid #efa8cc; border-top-color:transparent }
-[data-game=stars] .scenery i:nth-child(2) { left:77%; top:61%; background:#9472ff; transform:rotate(30deg) }
-[data-game=stars] .scenery i:nth-child(3) { top:76%; left:29%; width:11%; background:#3dbef4 }
-#goldStar { position:absolute; width:max(64px,25cqmin); height:max(64px,25cqmin); translate:-50% -50%; background:none; filter:drop-shadow(0 0 9px #ffeb8c) }
-@media(prefers-reduced-motion:no-preference) {
-  #goldStar img { animation:twinkle 1s ease-in-out infinite alternate }
-  @keyframes twinkle { to { transform:rotate(12deg) scale(.85) } }
+#screen[data-state=paused]::after { pointer-events:none; padding-bottom:20%; box-sizing:border-box }
+#finishRun {
+  position:absolute; left:50%; top:68%; translate:-50% -50%; z-index:2;
+  font-size:clamp(16px,6cqmin,29px); min-height:44px; padding:0 1.1em;
+  color:#4c318b; box-shadow:0 4px #c4aff4;
 }
+/* Change the scenery at each ten-star milestone, without interrupting play. */
+[data-game=drive] #screen[data-scene="1"] { background:#695486 }
+[data-game=drive] #screen[data-scene="2"] { background:#376980 }
+[data-game=drive] #screen[data-scene="1"] .scenery { filter:hue-rotate(260deg) }
+[data-game=drive] #screen[data-scene="2"] .scenery { filter:hue-rotate(62deg) }
+:is([data-game=hop],[data-game=catch]) #screen[data-scene="1"] { background:linear-gradient(#ff968c,#fff2b1 72%,#9ae566 72%,#68cc61) }
+:is([data-game=hop],[data-game=catch]) #screen[data-scene="2"] { background:linear-gradient(#594ab6,#dcbbff 72%,#98df74 72%,#57c456) }
 @media(max-aspect-ratio:1/1) {
   #arcadeView { padding:1svh 0 2.5svh }
   #screen { width:min(85vw,59svh); height:min(115vw,52svh) }
