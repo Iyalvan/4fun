@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="4fun">
   <link rel="icon" href="memory/star.svg">
   <link rel="preload" href="assets/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="memory/game.css?v=2">
+  <link rel="stylesheet" href="memory/game.css?v=12">
   <link rel="stylesheet" href="play/games.css?v=11">
   <link rel="stylesheet" href="discover/play.css?v=8">
   <link rel="stylesheet" href="play/hub.css?v=11">
@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="playroom/room.css?v=11">
   <link rel="stylesheet" href="activities/rounds.css?v=11">
   <link rel="stylesheet" href="activities/numbers.css?v=11">
-  <link rel="stylesheet" href="play/rewards.css?v=11">
+  <link rel="stylesheet" href="play/rewards.css?v=12">
   <script src="play/common.js?v=11" defer></script>
-  <script src="play/rewards.js?v=11" defer></script>
+  <script src="play/rewards.js?v=12" defer></script>
   <script src="memory/game.js?v=11" defer></script>
   <script src="play/games.js?v=11" defer></script>
   <script src="discover/shapes.js?v=5" defer></script>
@@ -269,6 +269,7 @@
     </div>
   </dialog>
   <dialog id="win" aria-labelledby="winTitle">
+    <div id="confettiLayer" aria-hidden="true"></div>
     <div class="party" aria-hidden="true">
       <img class="guest" src="memory/bunny.svg" alt="">
       <div class="prize"><img src="memory/star.svg" alt=""><img src="memory/star.svg" alt=""><img src="memory/star.svg" alt=""></div>

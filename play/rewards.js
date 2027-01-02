@@ -33,11 +33,11 @@ function celebrate(result, review = false) {
     if (i%3===0) piece.classList.add('twinkle');
     piece.style.left = Math.random() * 100 + '%';
     piece.style.background = colors[i % colors.length];
-    piece.style.animationDelay = Math.random() * 0.65 + 's';
+    piece.style.animationDelay = .3 + Math.random() * 0.65 + 's';
     piece.style.animationDuration = 1.4 + Math.random() * 1.3 + 's';
     piece.onanimationend = () => piece.remove();
-    $('win').append(piece);
+    $('confettiLayer').append(piece);
   }
 }
 
-$('win').onclose = () => $('win').querySelectorAll('i').forEach(c => c.remove());
+$('win').onclose = () => $('confettiLayer').replaceChildren();

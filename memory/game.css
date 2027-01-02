@@ -199,8 +199,6 @@ dialog p { font-size:clamp(16px,4vw,21px); margin:8px 0 24px; font-weight:500 }
 #choices [aria-pressed=true] { background:#7b51ed; color:#fff; box-shadow:0 5px #543bc2 }
 #play,#look { margin:auto }
 #look { font-size:18px; height:44px; margin:12px auto -14px; padding:0 12px }
-.confetti { position:fixed; top:-15px; width:11px; height:15px; border-radius:4px; pointer-events:none; animation:fall linear forwards }
-@keyframes fall { to { transform:translateY(110vh) rotate(720deg) } }
 /* Narrow screens use two cards across. The large deck uses three. */
 @media (max-aspect-ratio: 1/1), (max-width:760px) and (min-height:580px) {
   :root { --u:min(1svh,1.6vw,10px); --side:4vw; --control:clamp(44px,7 * var(--u),60px) }

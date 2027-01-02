@@ -50,6 +50,10 @@
 #win #look:not([hidden]),#win #look:not([hidden]) + #allGames {
   display:inline-flex; font-size:clamp(15px,4vw,18px); padding:0 .65em;
 }
+/* Keep the moving pieces out of the dialog's scrollable content. */
+#confettiLayer { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:2 }
+.confetti { position:absolute; top:-20px; width:11px; height:15px; border-radius:4px; pointer-events:none; animation:fall linear forwards }
+@keyframes fall { to { transform:translateY(110vh) rotate(720deg) } }
 .confetti.twinkle {
   width:18px; height:18px;
   clip-path:polygon(50% 0,67% 34%,100% 50%,67% 66%,50% 100%,33% 66%,0 50%,33% 34%);

@@ -1,5 +1,5 @@
 // Generated list. Run node tools/release.mjs after editing.
-const BUILD = '31090de2e3036fb1';
+const BUILD = '57bf905b4b6470e5';
 const FILES = [
   "activities/count.js",
   "activities/frog.js",
