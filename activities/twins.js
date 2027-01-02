@@ -1,11 +1,11 @@
 'use strict';
 
 // Deal from a single pack. Only the shared animal is placed on both cards.
-roundGame('twins',10,'You found ten matching pairs!',({field,add,button,ask,wait,pass})=>{
+roundGame('twins',12,'You found twelve matching pairs!',({field,add,button,ask,wait,pass})=>{
   return round => {
     const pool = shuffle(ANIMALS);
     const twin = pool.pop();
-    const size = round<3 ? 3 : round<7 ? 4 : 5;
+    const size = round<4 ? 3 : round<8 ? 4 : 5;
     const matches = [];
     let selected, misses=0;
     for (let side=0; side<2; side++) {

@@ -1,8 +1,10 @@
 'use strict';
 
-numberGame('frog',2,'You crossed the pond!',({field,add,button,ask,wait,pass},base) => {
+numberGame('frog',3,'You crossed the pond!',({field,add,button,ask,wait,pass,score},base) => {
   return round => {
-    let next = base+round*5+1;
+    // Finish with five hops that cross the middle of this range.
+    const start = base + [1,6,2+Math.floor(Math.random()*4)][round];
+    let next = start;
     const end = next+4;
     const pond = add(field,'pond');
     const lily = new Map();
@@ -26,6 +28,7 @@ numberGame('frog',2,'You crossed the pond!',({field,add,button,ask,wait,pass},ba
         misses = 0;
         if (n===end) return pass('Made it to '+end+'!');
         next++;
+        score(next-start);
         tone(520+(n%10)*40,.14);
         ask(n+' → ?', String(n)+'. What comes next?');
         wait(350,()=>{});
@@ -34,4 +37,4 @@ numberGame('frog',2,'You crossed the pond!',({field,add,button,ask,wait,pass},ba
     }
     add(pond,'lily startPad');
   };
-});
+},5);

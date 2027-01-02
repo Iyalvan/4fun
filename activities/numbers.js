@@ -2,7 +2,7 @@
 
 // Both number games use ten-number ranges. Advance one range on
 // completion. Each game keeps its own progress while this page is open.
-function numberGame(id,total,result,create) {
+function numberGame(id,total,result,create,steps = 1) {
   let base = 0;
   function complete() {
     base = (base+10)%50;
@@ -28,7 +28,7 @@ function numberGame(id,total,result,create) {
       }
       play(round);
     };
-  });
+  },steps);
 }
 
 function nearbyNumbers(n) {

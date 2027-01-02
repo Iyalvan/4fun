@@ -1,10 +1,10 @@
 'use strict';
 
-roundGame('stars',10,'You remembered ten star maps!',({field,add,button,ask,wait,pass}) => {
+roundGame('stars',12,'You remembered twelve star maps!',({field,add,button,ask,wait,pass}) => {
   let last = '';
   return round => {
     const board = add(field,'starMap');
-    const amount = Math.min(4,1+Math.floor((round+1)/3));
+    const amount = Math.min(4,1+Math.floor(round/3));
     const locations = shuffle([0,1,2,3,4,5,6,7,8]);
     const key = () => locations.slice(0,amount).sort().join();
     if (key() === last) [locations[0],locations[amount]] = [locations[amount],locations[0]];

@@ -26,7 +26,7 @@ const room = (() => {
   }
 
   function count() {
-    $('count').textContent = progress + ' / ' + 3;
+    if (game === 'maze') showProgress(progress,trails.length);
   }
 
   function advance(rounds, drawNext, praise, result) {
@@ -48,8 +48,12 @@ const room = (() => {
     ['...#','##..','#.#.','....'],
     ['.#..','...#','.#.#','##..'],
     ['..##','#...','###.','....'],
-    ['...#','##.#','#..#','#...']
+    ['...#','##.#','#..#','#...'],
+    ['.###','...#','#..#','##..'],
+    ['....','.#..','##.#','##..']
   ];
+  // Reflect paths along the diagonal to keep the same start and finish.
+  const reflected = maps.map(rows=>rows.map((_,i)=>rows.map(row=>row[i]).join('')));
   const moves = [[-1,0,'↑','Up'],[0,-1,'←','Left'],[0,1,'→','Right'],[1,0,'↓','Down']];
   let trails;
   function maze() {
@@ -84,7 +88,7 @@ const room = (() => {
       tone(580,.09);
       if (x===n-1 && y===n-1) {
         cells.at(-1).classList.add('goal');
-        advance(3, maze, 'You found it!', 'Three flowers for the bee!');
+        advance(trails.length, maze, 'You found it!', 'Twelve flowers for the bee!');
       }
     }
     map.forEach((row,r) => [...row].forEach((type,c) => {
@@ -222,8 +226,8 @@ const room = (() => {
     game = name;
     progress = 0;
     locked = false;
+    if (game === 'maze') trails = shuffle([...maps,...reflected]);
     count();
-    if (game === 'maze') trails = [...shuffle(maps.slice(0,2)), ...shuffle(maps.slice(2))];
     ({ maze, draw, faces })[game]();
   }
   return {start,stop,instruction:() => voice};

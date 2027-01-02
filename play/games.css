@@ -145,7 +145,6 @@
   .progress { gap:7px }
   .score { font-size:15px }
   #win { padding:18px 10px }
-  #win .prize { display:none }
   #look:not([hidden]) + #allGames { margin-top:6px }
 }
 @media(max-height:670px) and (orientation:portrait) {

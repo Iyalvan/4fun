@@ -1,12 +1,12 @@
 'use strict';
 
-roundGame('pop',10,'You freed all the animals!',({field,add,button,ask,wait,pass}) => {
+roundGame('pop',12,'You freed all the animals!',({field,add,button,ask,wait,pass}) => {
   let previous = -1;
   return round => {
     const order = add(field,'bubbleOrder');
     const board = add(field,'bubbleBoard');
     const animals = shuffle(ANIMALS).slice(0,6);
-    const length = round < 2 ? 1 : round < 6 ? 2 : 3;
+    const length = round < 3 ? 1 : round < 8 ? 2 : 3;
     const sequence = shuffle([0,1,2,3,4,5]);
     if (sequence[0] === previous) [sequence[0],sequence[1]] = [sequence[1],sequence[0]];
     const targets = sequence.slice(0,length);

@@ -1,8 +1,9 @@
 'use strict';
 
-roundGame('odd', 5, 'You spotted all five animals!', ({field,button,ask,pass}) => {
-  const animals = shuffle(ANIMALS);
+roundGame('odd', 12, 'You spotted twelve animals!', ({field,button,ask,pass}) => {
+  let animals = shuffle(ANIMALS);
   return () => {
+    if (!animals.length) animals = shuffle(ANIMALS);
     const [regular, special] = animals.splice(0,2);
     const index = Math.floor(Math.random()*6);
     let misses = 0;

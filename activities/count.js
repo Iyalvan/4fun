@@ -1,10 +1,13 @@
 'use strict';
 
-numberGame('count',10,'You counted ten sets!',({field,add,button,ask,pass},base) => {
+numberGame('count',12,'You counted twelve sets!',({field,add,button,ask,pass},base) => {
   const items = shuffle([['🍎','apples'],['🍓','berries'],['🦋','butterflies'],['🐟','fish'],
     ['🥕','carrots'],['🐥','chicks'],['🚗','cars'],['🌻','flowers'],['🐞','ladybirds'],['🍋','lemons']]);
   // Start with a simple example. Cover every amount once, including 50.
-  const order = [1,...shuffle([2,3,4,5]),...shuffle([6,7,8,9]),10];
+  const small = shuffle([2,3,4,5]), big = shuffle([6,7,8,9]);
+  // Revisit two values with different pictures before the final multiple of ten.
+  const order = [1,...small,...big,small[0],big[0],10];
+  items.push(items[0],items[1]);
   return round => {
     const [picture,word] = items[round];
     const n = base+order[round];

@@ -2,9 +2,11 @@
 
 const discover = (() => {
   const field = $('field');
-  const rounds = { patterns:5, shapes:4, puzzle:3, colours:6 };
+  const rounds = { patterns:12, shapes:4, puzzle:4, colours:12 };
+  const puzzleSizes = [2,3,4,4];
   const art = ['tiger','whale','car','penguin'];
-  const patterns = ['01010','10101','010101','001001','012012'];
+  const patterns = ['01010','10101','010101','101010','001001','110110',
+    '011011','100100','012012','201201','021021','120120'];
   const cargo = [
     ['🍎','apple'],['🍌','banana'],['🌻','flower'],['⚽','ball'],['🚗','car'],['⭐','star'],
     ['🦋','butterfly'],['🍓','strawberry'],['🥕','carrot'],['🐸','frog'],['🐱','cat'],['🐶','dog']
@@ -70,7 +72,7 @@ const discover = (() => {
     lastPaints = entry.split(' ');
     return shuffle(lastPaints);
   }
-  let game, level, timer, busy, items, instruction;
+  let game, level, timer, busy, items, instruction, turns, goal;
 
   function make(tag, style, parent, html = '') {
     const el = document.createElement(tag);
@@ -93,8 +95,8 @@ const discover = (() => {
     speak(voice);
   }
 
-  function score() {
-    $('count').textContent = level + ' / ' + rounds[game];
+  function point() {
+    showProgress(++turns,goal);
   }
 
   function pause(ms, callback) {
@@ -107,7 +109,6 @@ const discover = (() => {
 
   function finish(caption, result, voice = caption) {
     level++;
-    score();
     ask(caption, voice);
     tone(784, .25);
     pause(1800, () => {
@@ -143,7 +144,7 @@ const discover = (() => {
 
   function patternTrain() {
     const digits = [...patterns[level]].map(Number);
-    const objects = items.slice(level * 2, level * 2 + 3);
+    const objects = shuffle(cargo).slice(0,3);
     const goal = digits.pop();
     const station = make('div', 'station', field);
     const train = make('div', 'train', station);
@@ -156,13 +157,14 @@ const discover = (() => {
     train.setAttribute('role', 'img');
     train.setAttribute('aria-label', sequence + ', missing wagon');
     ask('What comes next?', sequence + '. What comes next?');
-    choose(level < 2 ? [0,1] : [0,1,2], goal, 'cargo', i => objects[i][1], i => objects[i][0], () => {
+    choose(level < 4 ? [0,1] : [0,1,2], goal, 'cargo', i => objects[i][1], i => objects[i][0], () => {
+      point();
       blank.textContent = objects[goal][0];
       blank.classList.remove('missing');
       blank.classList.add('type' + goal);
       train.classList.add('depart');
       const word = objects[goal][1];
-      finish('All aboard!', 'You finished five trains!', 'Yes! ' + word + '!');
+      finish('All aboard!', 'You finished twelve trains!', 'Yes! ' + word + '!');
     }, 'Look again. ' + sequence + '.');
   }
 
@@ -181,6 +183,7 @@ const discover = (() => {
       const prompt = 'Find the ' + target + '!';
       ask(prompt, step === 0 ? 'Build a ' + picture.name + '. ' + prompt : prompt);
       const tray = choose([target, ...other], target, 'geometry', s => s, kind => shapeArt.tile(kind, picture), () => {
+        point();
         scene.innerHTML = shapeArt.draw(picture, step + 1);
         tone(660, .17);
         pause(440, () => {
@@ -197,7 +200,7 @@ const discover = (() => {
     const corners = ['top left','top right','bottom left','bottom right'];
     const path = 'url("discover/' + subject + '.svg")';
     const picture = make('div', 'pictureGrid', field);
-    const order = shuffle([0,1,2,3]).slice(0, level + 2);
+    const order = shuffle([0,1,2,3]).slice(0, puzzleSizes[level]);
     const locations = corners.map((name, i) => {
       const tile = make('div', 'fragment part' + i, picture);
       tile.style.backgroundImage = path;
@@ -220,6 +223,7 @@ const discover = (() => {
           speak('Look at the yellow frame.');
           return;
         }
+        point();
         tone(660, .18);
         el.disabled = true;
         el.classList.add('placed');
@@ -229,7 +233,7 @@ const discover = (() => {
         misses = 0;
         if (!order.length) {
           picture.classList.add('complete');
-          finish('A ' + subject + '!', 'You finished three puzzles!', 'You made a ' + subject + '!');
+          finish('A ' + subject + '!', 'You finished four puzzles!', 'You made a ' + subject + '!');
         } else pause(340, highlight);
       });
       button.style.backgroundImage = path;
@@ -313,13 +317,14 @@ const discover = (() => {
       p.el.classList.add('bloom');
       p.done = true;
       level++;
-      score();
+      point();
       tone(784,.25);
       pause(2050, () => {
-        if (level === plots.length) {
+        if (level === rounds.colours) {
           busy = true;
-          celebrate('Six flowers! Play again for new paints.');
-        } else if (level >= 4) suggest();
+          celebrate('You grew twelve flowers!');
+        } else if (plots.every(plot=>plot.done)) render();
+        else if (plots.filter(plot=>!plot.done).length<=2) suggest();
         else ask('Mix two more!');
       });
     }
@@ -348,8 +353,11 @@ const discover = (() => {
     stop();
     game = name;
     level = 0;
-    items = shuffle(({patterns:cargo, shapes:shapeArt.pictures, puzzle:art, colours:[]})[game]);
-    score();
+    items = shuffle(({shapes:shapeArt.pictures, puzzle:art})[game] || []);
+    turns = 0;
+    goal = game === 'shapes' ? items.reduce((n,item)=>n+item.holes.length,0)
+      : game === 'puzzle' ? puzzleSizes.reduce((sum,n)=>sum+n,0) : rounds[game];
+    showProgress(0,goal);
     render();
   }
 

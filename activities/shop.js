@@ -1,15 +1,15 @@
 'use strict';
 
-roundGame('shop',8,'Eight happy customers!',({field,add,button,ask,pass})=>{
+roundGame('shop',12,'Twelve happy customers!',({field,add,button,ask,pass})=>{
   const foods = [['🍎','apple'],['🍌','banana'],['🥕','carrot'],['🍓','berry'],['🥨','pretzel'],
     ['🍞','bread'],['🥝','kiwi'],['🍉','melon'],['🥭','mango'],['🫐','blueberries'],['🍇','grapes'],['🌽','corn']];
   const customers = shuffle(ANIMALS);
   return round => {
     const menu = shuffle(foods).slice(0,4);
-    const size = round<2 ? 2 : round<5 ? 3 : 4;
+    const size = round<4 ? 2 : round<8 ? 3 : 4;
     const order = shuffle(menu).slice(0,size);
-    if (round>=2) order[size-1]=order[0];
-    if (round===7) order[2]=order[1];
+    if (round>=4 && round%3!==0) order[size-1]=order[0];
+    if (round===11) order[2]=order[1];
     const request = add(field,'customer');
     add(request,'shopper',customers[round].emoji);
     const speech = add(request,'order');

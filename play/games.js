@@ -13,7 +13,7 @@ function registerGames(ids, controller, options = {}) {
 
 // For games with a fixed set of rounds. The factory owns session state and
 // returns a function that draws one round. Leaving cancels pending feedback.
-function roundGame(id, total, result, factory) {
+function roundGame(id, total, result, factory, steps = 1) {
   const field = $('field');
   let timer, locked, done, draw, prompt, generation = 0;
   function stop() {
@@ -53,8 +53,8 @@ function roundGame(id, total, result, factory) {
     timer = setTimeout(() => { locked = false; next(); }, ms);
   }
 
-  function score() {
-    $('count').textContent = done + ' / ' + total;
+  function score(partial = 0) {
+    showProgress(done*steps+partial,total*steps);
   }
 
   function next() {
@@ -87,7 +87,7 @@ function roundGame(id, total, result, factory) {
 
   function start() {
     stop();
-    draw = factory({field,add,button,ask,wait,pass,restart});
+    draw = factory({field,add,button,ask,wait,pass,restart,score});
     restart();
   }
 

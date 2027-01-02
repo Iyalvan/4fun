@@ -15,7 +15,9 @@ The speaker controls spoken prompts and effects. Speech needs an English voice i
 
 ## Pick a game
 
-Little Driver, Fruit Catch and Bunny Hop keep going until you stop. Earn a star per success and watch the scenery change every ten stars. Tap **Pause** and then **Finish** to see your score.
+The guided games have 12–15 turns with no time limit. A turn means a correct answer, a pair of cards, a puzzle piece, a hop or a completed order or trail. Wrong answers cost nothing. Doodle Pad and Funny Faces are open-ended.
+
+Little Driver, Fruit Catch and Bunny Hop keep going until you stop. Earn a star per success. The level badge changes at 5, 10 and 15 stars. Each level gets a little faster, with a speed limit at level 4 and extra time after a miss. Scenery changes every ten stars. Tap **Pause** and then **Finish** to see your score.
 
 | Category | Game | How to play |
 | --- | --- | --- |
@@ -23,22 +25,22 @@ Little Driver, Fruit Catch and Bunny Hop keep going until you stop. Earn a star 
 | Arcade | [Fruit Catch](https://iyalvan.github.io/4fun/#catch) | Catch twelve kinds of fruit. Steer with a tap, swipe, drag, arrows or A and D. |
 | Arcade | [Bunny Hop](https://iyalvan.github.io/4fun/#hop) | Tap, click or press Space or ↑ when the arrow appears to hop over the logs. After a miss, the next log waits for you. |
 | Arcade | [Star Tap](https://iyalvan.github.io/4fun/#stars) | Remember where one to four stars lit up. Tap those spots after the stars disappear. Tap Show me for a reminder. |
-| Puzzles | [Memory Fun](https://iyalvan.github.io/4fun/#memory) | Tap two cards to find a pair. Choose animals, numbers, letters or a mix. Peek briefly reveals the hidden cards. The gear offers 2, 3 or 6 pairs. |
+| Puzzles | [Memory Fun](https://iyalvan.github.io/4fun/#memory) | Tap two cards to find a pair. Choose animals, numbers, letters or a mix. Peek briefly reveals the hidden cards. The gear offers 2, 3 or 6 pairs per board. New boards appear until you match 12 pairs. |
 | Puzzles | [Odd One Out](https://iyalvan.github.io/4fun/#odd) | Spot the animal that looks different. After two misses the game highlights it. |
-| Puzzles | [Picture Puzzle](https://iyalvan.github.io/4fun/#puzzle) | Tap the piece that fits the yellow frame. Finish three pictures with fewer starting clues each time. |
-| Puzzles | [Pattern Train](https://iyalvan.github.io/4fun/#patterns) | Choose the next picture in each of five trains. |
+| Puzzles | [Picture Puzzle](https://iyalvan.github.io/4fun/#puzzle) | Tap the piece that fits the yellow frame. Place 13 pieces across four pictures, with fewer starting clues each time. |
+| Puzzles | [Pattern Train](https://iyalvan.github.io/4fun/#patterns) | Choose the next picture in each of twelve trains. |
 | Learn | [Letter Hunt](https://iyalvan.github.io/4fun/#letters) | Try first letters, matching capitals to small letters, picture clues and missing letters. Two picture words per letter cover A to Z. |
 | Learn | [Count Along](https://iyalvan.github.io/4fun/#count) | Choose a range from 1–10 through 41–50. Tap each box of ten, then count singles and pick the total. Play again advances to the next range. |
 | Learn | [Shape Builder](https://iyalvan.github.io/4fun/#shapes) | Fill in the outlines to build a house, rocket, boat and robot. |
-| Learn | [Colour Garden](https://iyalvan.github.io/4fun/#colours) | Match the dots under a flower by tapping two paints. Try six mixes from four pots each game. There are 35 paint pairs across 12 sets, with new colours on replay. The shades illustrate pretend paint mixing. |
-| Play | [Honey Trail](https://iyalvan.github.io/4fun/#maze) | Move the bee to a flower in three little mazes. Tap the next square or an arrow. |
+| Learn | [Colour Garden](https://iyalvan.github.io/4fun/#colours) | Match the dots under a flower by tapping two paints. Grow six flowers, then try six more with a different set of pots. There are 35 paint pairs across 12 sets, with new colours on replay. The shades illustrate pretend paint mixing. |
+| Play | [Honey Trail](https://iyalvan.github.io/4fun/#maze) | Move the bee to a flower in twelve little mazes. Tap the next square or an arrow. |
 | Play | [Doodle Pad](https://iyalvan.github.io/4fun/#draw) | Draw with six colours and undo a stroke. New game or leaving the pad clears it. |
 | Play | [Funny Faces](https://iyalvan.github.io/4fun/#faces) | Mix hats, eyes, mouths and colours, or try the dice. |
 | Play | [Bubble Pop](https://iyalvan.github.io/4fun/#pop) | Free the animals in the order shown. Start with one animal and build up to three. |
 | Explore | [Twin Cards](https://iyalvan.github.io/4fun/#twins) | Spot the one animal shared by both cards. Tap it on each card. |
 | Explore | [Snack Shop](https://iyalvan.github.io/4fun/#shop) | Match each picture order, including repeated snacks. Tap the plate to undo an item and the tick to serve. |
 | Explore | [Word Builder](https://iyalvan.github.io/4fun/#words) | Arrange the letters to spell pictured three- and four-letter words, in capitals and lowercase. |
-| Explore | [Frog Steps](https://iyalvan.github.io/4fun/#frog) | Hop along five numbered lily pads at a time. Pick any range up to 50. |
+| Explore | [Frog Steps](https://iyalvan.github.io/4fun/#frog) | Make 15 hops across three ponds of five numbered lily pads each. Pick any range up to 50. |
 
 ## Development
 
@@ -46,7 +48,7 @@ Run `python3 -m http.server 8000` and open <http://localhost:8000/>. GitHub Page
 
 - `index.html` contains the menu, game boards and dialogs.
 - `memory/` contains Memory Fun and the illustrated scene.
-- `play/` contains the menu, audio, shared game logic, offline status and the game registry.
+- `play/` contains the menu, audio, shared game logic, offline status, the game registry and shared celebrations.
 - `activities/` has one file per short activity. The two number games share range controls. Letter Hunt and Word Builder share a picture vocabulary.
 - `discover/` contains the picture puzzles, train, shape drawings and colour mixing.
 - `arcade/` contains the handheld games and their artwork.

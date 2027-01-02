@@ -10,7 +10,8 @@ const memoryGame = (() => {
   const COLORS = ['#e03131','#1971c2','#2f9e44','#f08c00','#9c36b5','#0c8599','#e8590c','#6741d9'];
   const sets = { animals: ANIMALS, numbers: NUMBERS, letters: LETTERS };
   let mode = 'animals';
-  let pairs = 3;
+  const goal = 12;
+  let pairs = 3, banked;
   let first;
   let matches;
   let locked;
@@ -42,12 +43,17 @@ const memoryGame = (() => {
   }
 
   function updateCount() {
-    $('count').textContent = matches + ' / ' + pairs;
+    showProgress(banked+matches,goal);
     $('peek').disabled = locked || matches === pairs;
   }
 
   // A round owns one delayed action at a time, including the hint and win screen.
   function start() {
+    banked = 0;
+    deal();
+  }
+
+  function deal() {
     clearTimeout(timer);
     window.speechSynthesis?.cancel();
     $('win').close();
@@ -71,7 +77,7 @@ const memoryGame = (() => {
       card.onclick = () => flip(card, item);
       return card;
     }));
-    $('status').textContent = 'New game. Find ' + pairs + ' pairs.';
+    $('status').textContent = 'Find ' + pairs + ' pairs.';
   }
 
   function flip(card, item) {
@@ -108,7 +114,11 @@ const memoryGame = (() => {
       }
       locked = matches === pairs;
       updateCount();
-      if (locked) timer = setTimeout(() => celebrate('You found all ' + pairs + ' pairs!', true), 740);
+      if (locked) timer = setTimeout(() => {
+        banked += matches;
+        if (banked === goal) return celebrate('You found all twelve pairs!',true);
+        deal();
+      }, 1250);
     }, same ? 420 : 1450);
   }
 

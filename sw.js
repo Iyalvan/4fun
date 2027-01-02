@@ -1,5 +1,5 @@
 // Generated list. Run node tools/release.mjs after editing.
-const BUILD = '49d80ae0be318b73';
+const BUILD = '31090de2e3036fb1';
 const FILES = [
   "activities/count.js",
   "activities/frog.js",
@@ -72,6 +72,8 @@ const FILES = [
   "play/patterns.svg",
   "play/pop.svg",
   "play/puzzle.svg",
+  "play/rewards.css",
+  "play/rewards.js",
   "play/shapes.svg",
   "play/shop.svg",
   "play/stars.svg",

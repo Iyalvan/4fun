@@ -3,9 +3,9 @@
 (() => {
   const short = wordDeck(pictureWords.filter(x=>x.word.length===3));
   const long = wordDeck(pictureWords.filter(x=>x.word.length===4));
-  roundGame('words',8,'You built eight words!',({field,add,button,ask,wait,pass})=>{
+  roundGame('words',12,'You built twelve words!',({field,add,button,ask,wait,pass})=>{
     return round => {
-      const item = round<4 ? short() : long();
+      const item = round<6 ? short() : long();
       const word = round%4<2 ? item.word.toUpperCase() : item.word.toLowerCase();
       const card = add(field,'spelling whiteBoard');
       add(card,'spellingPic',item.emoji);

@@ -8,6 +8,8 @@ const arcade = (() => {
     hop: ['Jump over the logs!', 'When you see the arrow, tap to jump over the log!', 'logs jumped']
   };
   const fruit = ['🍎','🍓','🍊','🍐','🍌','🍇','🍉','🥝','🍒','🥭','🍍','🍑'];
+  // Advance only with success. Four gentle steps, then hold a steady pace.
+  const stage = () => Math.min(4,1+Math.floor(score/5));
   const finish = $('finishRun');
   const area = $('screen');
   const toggle = $('run');
@@ -22,7 +24,9 @@ const arcade = (() => {
   }
 
   function update() {
-    $('count').textContent = score;
+    showProgress(score);
+    $('speedLevel').textContent = 'Level '+stage();
+    $('speedLevel').dataset.level = stage();
     area.dataset.scene = Math.floor(score/10) % 3;
   }
 
@@ -102,7 +106,11 @@ const arcade = (() => {
       tone(784, .2);
       $('bonus').textContent = '★';
       stumble = Math.max(0,stumble-.15);
-      if (score%10===0) {
+      if (score%5===0 && score<=15) {
+        text('A little faster!');
+        speak('Level '+stage()+'! A little faster!');
+        $('bonus').textContent = '★ '+stage();
+      } else if (score%10===0) {
         text(score+' stars!');
         speak(score+' stars! Well done!');
       }
@@ -113,7 +121,7 @@ const arcade = (() => {
       $('bonus').textContent = game === 'hop' ? '↑' : game === 'catch' ? (target < lane ? '←' : '→') : lane === 2 ? '←' : '→';
       text(game === 'catch' ? 'Under the fruit!' : game === 'hop' ? 'Tap when you see ↑' : 'Try the next lane!');
     }
-    freeze = success ? (score%10===0 ? 1.25 : .38) : .9;
+    freeze = success ? (score%5===0 ? 1.45 : .38) : .9;
     area.dataset.feedback = success ? 'yes' : 'again';
     if (success || game === 'drive') object = null;
   }
@@ -124,8 +132,8 @@ const arcade = (() => {
     last = now;
     // Give a first-time driver extra time to steer. Keep the jump arc in
     // sync with log speed so that a tap on the cue always clears the log.
-    const duration = (game === 'hop' ? 2.9 : score === 0 ? 5 : 3.65)
-      + stumble - Math.min(.65,score*.1);
+    const duration = (game === 'hop' ? 2.9 - .2*(stage()-1)
+      : score === 0 ? 5 : 3.9 - .3*(stage()-1)) + stumble;
     if (held && held.offset && held.delay > 0) {
       held.delay -= dt;
       if (held.delay <= 0) setLane(lane + held.offset);

@@ -61,6 +61,8 @@ function check(frame) {
   if (expected === 'colours' && (doc.querySelectorAll('.paint').length !== 4 || doc.querySelectorAll('.plot').length !== 6)) errors.add('incomplete garden');
   if (expected === 'memory' && doc.querySelectorAll('.card').length !== 6) errors.add('missing cards');
   if (expected === 'home' && doc.querySelectorAll('[data-play]').length !== view.options.length - 1) errors.add('missing game');
+  if (expected==='count' && doc.querySelectorAll('.range')[4]?.getAttribute('aria-pressed')==='true'
+      && doc.querySelectorAll('.tenPack').length!==4) errors.add('missing tens');
   const handheld = ['drive','catch','hop'].includes(expected);
   if (handheld && !doc.querySelector('#arcadeView:not([hidden]) #screen')) errors.add('missing arcade');
   if (!handheld && !['memory','home'].includes(expected) && !doc.querySelector('#field button')) errors.add('empty board');
@@ -88,7 +90,7 @@ async function render() {
     frame.width = width;
     frame.height = height;
     frame.title = width + ' × ' + height;
-    frame.src = '../index.html?v=10#' + view.value;
+    frame.src = '../index.html?v=11#' + view.value;
     frame.onload = async () => {
       await frame.contentDocument.fonts.ready;
       const errors = check(frame);
@@ -109,7 +111,7 @@ document.querySelector('button').onclick = async function () {
       const frame = document.createElement('iframe');
       frame.width = width;
       frame.height = height;
-      frame.src = '../index.html?v=10#' + option.value;
+      frame.src = '../index.html?v=11#' + option.value;
       frame.style.position = 'absolute';
       frame.style.opacity = 0;
       frame.style.pointerEvents = 'none';
@@ -117,7 +119,24 @@ document.querySelector('button').onclick = async function () {
       section.append(frame);
       await ready;
       await frame.contentDocument.fonts.ready;
-      for (const issue of check(frame)) errors.push([option.text,width,height,issue].join(' '));
+      const inspect = (step='') => {
+        for (const issue of check(frame)) errors.push([option.text,width,height,step,issue].join(' '));
+      };
+      inspect();
+      const doc = frame.contentDocument;
+      if (option.value === 'count') {
+        doc.querySelectorAll('.range')[4]?.click();
+        inspect('41–50');
+      }
+      if (option.value === 'drive') {
+        doc.getElementById('run').click();
+        doc.getElementById('run').click();
+        inspect('paused');
+        doc.getElementById('finishRun').click();
+        const win = doc.getElementById('win');
+        if (!win.open || win.scrollHeight>win.clientHeight+1 || win.scrollWidth>win.clientWidth+1)
+          errors.push('Celebration '+width+'×'+height+' hidden or clipped');
+      }
       frame.remove();
       output.textContent = ++count + ' screens checked';
     }

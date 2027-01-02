@@ -42,6 +42,15 @@
   transform:translateY(3px);
 }
 #keyHelp { display:none }
+.runInfo { display:flex; align-items:center; justify-content:center; gap:.45em }
+#speedLevel {
+  padding:.19em .65em; background:#6238c8; border-radius:2em; color:white;
+  box-shadow:inset 0 2px 0 #ffffff52,0 3px 0 #2c1a6e40;
+  font-size:.78em; font-weight:600; white-space:nowrap;
+}
+#speedLevel[data-level="2"] { background:#067867 }
+#speedLevel[data-level="3"] { background:#bb4a19 }
+#speedLevel[data-level="4"] { background:#a63582 }
 @media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:680px) {
   #keyHelp:not(:empty) {
     display:block; font-size:clamp(15px,1.95svh,21px); margin-top:5px;
@@ -106,14 +115,14 @@
   #arcadeView { padding:1svh 0 2.5svh }
   #screen { width:min(85vw,59svh); height:min(115vw,52svh) }
   [data-game=hop] #screen { height:min(91vw,45svh) }
-  #arcadeTip { font-size:clamp(16px,2.8svh,26px) }
+  .intro .runInfo { font-size:clamp(15px,min(5.1vw,2.8svh),26px) }
   #arcadePad { gap:4vw }
 }
 @media(orientation:landscape) and (max-height:580px) {
   #arcadeView { padding:0 }
   #arcadeView .intro { height:16svh }
   #arcadeView h1 { display:none }
-  #arcadeTip { display:block; font-size:min(3.2vw,5svh); margin:auto }
+  .intro .runInfo { display:flex; font-size:min(2.7vw,5svh); margin:auto }
   #machine { position:relative; margin:1svh auto 4svh; padding:5px; border-radius:19px }
   #screen { width:min(48vw,91svh); height:69svh }
   [data-game=hop] #screen { height:66svh; width:48vw }

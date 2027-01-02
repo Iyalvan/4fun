@@ -197,10 +197,6 @@ dialog p { font-size:clamp(16px,4vw,21px); margin:8px 0 24px; font-weight:500 }
 #choices button { font-size:36px; background:#edf5ff; height:88px; width:27%; flex-direction:column; gap:0 }
 #choices span { font-size:17px }
 #choices [aria-pressed=true] { background:#7b51ed; color:#fff; box-shadow:0 5px #543bc2 }
-.prize { display:flex; justify-content:center; align-items:flex-end; margin:-16px 0 10px }
-.prize img { width:19%; transform:rotate(-15deg) }
-.prize img:nth-child(2) { width:25%; margin-bottom:5%; transform:none }
-.prize img:last-child { transform:rotate(15deg) }
 #play,#look { margin:auto }
 #look { font-size:18px; height:44px; margin:12px auto -14px; padding:0 12px }
 .confetti { position:fixed; top:-15px; width:11px; height:15px; border-radius:4px; pointer-events:none; animation:fall linear forwards }
@@ -274,11 +270,9 @@ dialog p { font-size:clamp(16px,4vw,21px); margin:8px 0 24px; font-weight:500 }
   .controls { margin-top:3.5svh; gap:3svh }
   .controls button { font-size:17px }
   .friend { width:22% }
-  .prize img { max-width:48px }
   dialog { padding:32px 12px 18px }
   dialog h2 { font-size:26px }
   dialog p { margin:4px 0 14px }
-  .prize { margin-bottom:0 }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::after { animation:none!important; transition:none!important }
